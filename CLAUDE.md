@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 게임
 
-세로 화면 2D 클리커다. 카피바라를 눌러 골드를 벌고, 골드로 업그레이드를 산다. Unity 6000.3.22f1과 URP 2D Renderer(`Assets/Settings/Renderer2D.asset`)를 기준으로 한다. UI 기준 해상도는 1080×2400(Canvas Scaler)이다. 씬은 `Assets/01_Scenes/SampleScene.unity` 하나다.
+세로 화면 2D 클리커다. 카피바라를 눌러 골드를 벌고, 골드로 업그레이드를 산다. Unity 6000.3.22f1과 URP 2D Renderer(`Assets/Settings/Renderer2D.asset`)를 기준으로 한다. UI 기준 해상도는 1080×2400(Canvas Scaler)이다. 씬은 `Assets/Scenes/SampleScene.unity` 하나다.
 
 ## 범위
 
@@ -62,6 +62,7 @@ Unity에서 더 지키는 것:
 - 인스펙터로 내보낼 필드는 `[SerializeField] private _camelCase`로 쓴다. public 필드를 쓰지 않는다.
 - `Awake`, `Update` 같은 Unity 메서드에도 `private`을 적는다.
 - 코드에 한국어 주석을 단다. 클래스 위에 무엇을 하는 클래스인지 한 줄, 메서드 안에는 단계마다 한 줄을 적는다.
+- 함수를 나눌 때 과도하게 추상화하지 않는다. 다른 곳에서 쓰지 않는 코드는 1~2단계 깊이까지만 나눈다.
 
 ## 작업 방식
 
