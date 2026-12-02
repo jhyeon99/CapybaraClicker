@@ -1,36 +1,44 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// 화면을 눌렀다 뗀 위치에 카피바라가 있으면 때린다.
+// 화면을 누른 자리의 카피바라를 찾아 때리는 클래스.
 public class Clicker : MonoBehaviour
 {
     private void Update()
     {
-        // 이번 프레임에 누름이 끝났을 때만 처리한다.
+        // 이번 프레임에 누른 자리의 카피바라를 때린다.
+        HandlePointerPress();
+    }
+
+    private void HandlePointerPress()
+    {
+        // 포인터가 없거나 이번 프레임에 누르지 않았으면 끝낸다.
         Pointer pointer = Pointer.current;
-        if (pointer == null || !pointer.press.wasReleasedThisFrame)
+        if (pointer == null || !pointer.press.wasPressedThisFrame)
         {
             return;
         }
 
-        // 뗀 자리의 카피바라를 때린다.
+        // 누른 자리의 카피바라를 때린다.
         HitCapybaraAt(pointer.position.ReadValue());
     }
 
     private void HitCapybaraAt(Vector2 screenPosition)
     {
-        // 화면 좌표를 월드 좌표로 바꿔 그 자리의 콜라이더를 찾는다.
+        // 누른 화면 좌표를 월드 좌표로 바꾼다.
         Vector2 worldPosition = Camera.main.ScreenToWorldPoint(screenPosition);
-        Collider2D hitCollider2D = Physics2D.OverlapPoint(worldPosition);
-        if (hitCollider2D == null)
+
+        // 그 자리의 Collider2D를 찾는다.
+        Collider2D hitCollider = Physics2D.OverlapPoint(worldPosition);
+        if (hitCollider == null)
         {
             return;
         }
 
-        // 맞은 것이 카피바라면 1만큼 때린다.
-        if (hitCollider2D.TryGetComponent(out Capybara capybara))
+        // Capybara가 붙어 있으면 클릭 파워만큼 때린다.
+        if (hitCollider.TryGetComponent(out Capybara capybara))
         {
-            capybara.Hit(1);
+            capybara.Hit(GameManager.Instance.ClickPower);
         }
     }
 }
