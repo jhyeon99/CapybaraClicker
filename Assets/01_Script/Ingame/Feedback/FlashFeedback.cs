@@ -1,7 +1,7 @@
 using DG.Tweening;
 using UnityEngine;
 
-public class FlashFeedback : MonoBehaviour
+public class FlashFeedback : MonoBehaviour, IFeedback
 {
     [Header("번쩍임 (DOColor)")]
     [SerializeField] private Color _flashColor = Color.red;
@@ -15,7 +15,7 @@ public class FlashFeedback : MonoBehaviour
         _originalColor = _spriteRenderer.color;
     }
 
-    public void PlayFlash()
+    public void Play(ClickInfo clickInfo)
     {
         // 이전 색 Tween을 끊고 빨간색으로 바꾼 뒤 원래 색으로 되돌린다.
         _spriteRenderer.DOKill();
