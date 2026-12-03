@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// 클릭으로 맞는 카피바라. 맞으면 대미지만큼 골드를 올리고, 붙어 있는 피드백을 모두 재생한다.
+// 클릭으로 맞는 카피바라. 맞으면 데미지만큼 골드를 올리고, 붙어 있는 피드백을 모두 재생한다.
 public class Capybara : MonoBehaviour
 {
     private IFeedback[] _feedbacks;
@@ -16,13 +16,13 @@ public class Capybara : MonoBehaviour
 
     public void Hit(double damage, Vector2 hitPosition, ClickType clickType)
     {
-        // 대미지가 0 이하면 아무것도 하지 않는다.
+        // 데미지가 0 이하면 아무것도 하지 않는다.
         if (damage <= 0)
         {
             return;
         }
 
-        // 대미지만큼 골드를 올린다.
+        // 데미지만큼 골드를 올린다.
         GameManager.Instance.AddGold(damage);
 
         // 이번 타격 정보를 묶어 모든 피드백에 전달한다.

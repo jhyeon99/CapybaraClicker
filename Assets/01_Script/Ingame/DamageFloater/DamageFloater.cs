@@ -2,7 +2,7 @@ using DG.Tweening;
 using TMPro;
 using UnityEngine;
 
-// 맞은 자리에 대미지 숫자를 튀어나오게 띄우고, 위로 오르며 흐려진 뒤 사라지는 클래스.
+// 맞은 자리에 데미지 숫자를 튀어나오게 띄우고, 위로 오르며 흐려진 뒤 사라지는 클래스.
 public class DamageFloater : MonoBehaviour
 {
     [Header("글자")]
@@ -57,7 +57,7 @@ public class DamageFloater : MonoBehaviour
             return;
         }
 
-        // 맞은 자리로 옮기고 대미지를 줄인 숫자로 적는다.
+        // 맞은 자리로 옮기고 데미지를 줄인 숫자로 적는다.
         transform.position = new Vector3(clickInfo.HitPosition.x, clickInfo.HitPosition.y, transform.position.z);
         _damageText.text = "+" + clickInfo.Damage.ToFormattedString();
 
