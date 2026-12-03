@@ -8,7 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 범위
 
-- 만드는 것: 카피바라 클릭, 오리 자동 공격, 골드와 젬, 손맛 연출과 대미지 플로터, 업그레이드 5종, 이메일 로그인과 회원가입, 출석체크 7칸, 게임 서버 저장
+- 만드는 것: 카피바라 클릭, 오리 자동 공격, 골드와 젬, 손맛 연출과 데미지 플로터, 업그레이드 5종, 이메일 로그인과 회원가입, 출석체크 7칸, 게임 서버 저장
 - 만들지 않는 것: 피버, 동료 3종과 동료 탭, 상점·결제·광고, 룰렛·퀘스트, 랭킹·공지·펀챗, 소셜 로그인, 보너스 카피바라, 오브젝트 풀링, 통계 화면
 - 요청에 없는 기능은 추가하지 않는다.
 
@@ -24,6 +24,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 | 업그레이드 | UpgradeType, UpgradeSpec |
 | 계정 | Account, PlayerId |
 | 출석 | AttendanceManager |
+| 데미지 | Damage |
+
+- 표기는 "데미지"로 통일한다. 요청에 "대미지"가 들어와도 주석, 문자열, `[Header]`, 문서, 커밋 메시지 등 프로젝트에 쓰는 글에는 모두 "데미지"로 바꿔 적는다.
 
 ## 파일 자리
 
