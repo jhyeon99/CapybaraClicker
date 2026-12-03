@@ -1,3 +1,4 @@
+using Lean.Pool;
 using UnityEngine;
 
 // 맞은 자리에서 랜덤하게 조금 벗어난 곳에 데미지 숫자(DamageFloater)를 띄우는 피드백.
@@ -38,9 +39,9 @@ public class DamageFloaterFeedback : MonoBehaviour, IFeedback
             Random.Range(-_randomOffsetRange.y, _randomOffsetRange.y));
         Vector2 spawnPosition = clickInfo.HitPosition + offset;
 
-        // 옮긴 자리로 타격 정보를 다시 묶어 숫자를 만들고 띄운다.
+        // 옮긴 자리로 타격 정보를 다시 묶고, 풀에서 숫자를 꺼내 띄운다.
         ClickInfo offsetInfo = new ClickInfo(clickInfo.Damage, spawnPosition, clickInfo.ClickType);
-        DamageFloater damageFloater = Instantiate(_damageFloaterPrefab, spawnPosition, Quaternion.identity);
+        DamageFloater damageFloater = LeanPool.Spawn(_damageFloaterPrefab, spawnPosition, Quaternion.identity);
         damageFloater.Show(offsetInfo);
     }
 }

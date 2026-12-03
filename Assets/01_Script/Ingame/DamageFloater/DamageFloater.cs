@@ -1,8 +1,9 @@
 using DG.Tweening;
+using Lean.Pool;
 using TMPro;
 using UnityEngine;
 
-// 맞은 자리에 데미지 숫자를 튀어나오게 띄우고, 위로 오르며 흐려진 뒤 사라지는 클래스.
+// 맞은 자리에 데미지 숫자를 튀어나오게 띄우고, 위로 오르며 흐려진 뒤 풀로 돌아가는 클래스.
 public class DamageFloater : MonoBehaviour
 {
     [Header("글자")]
@@ -50,10 +51,10 @@ public class DamageFloater : MonoBehaviour
 
     public void Show(ClickInfo clickInfo)
     {
-        // 글자가 없으면 띄울 수 없으므로 지운다.
+        // 글자가 없으면 띄울 수 없으므로 풀로 돌려보낸다.
         if (_damageText == null)
         {
-            Destroy(gameObject);
+            LeanPool.Despawn(this);
             return;
         }
 
@@ -65,6 +66,9 @@ public class DamageFloater : MonoBehaviour
         bool isManual = clickInfo.ClickType == ClickType.Manul;
         _damageText.color = isManual ? _manualColor : _autoColor;
         float targetScale = isManual ? _manualScale : _autoScale;
+
+        // 재사용한 오브젝트는 흐려진 채로 남아 있으므로 다시 또렷하게 만든다.
+        _damageText.alpha = 1f;
 
         // 작은 크기에서 시작해 연출을 재생한다.
         transform.localScale = Vector3.one * (targetScale * _popStartScale);
@@ -87,8 +91,8 @@ public class DamageFloater : MonoBehaviour
         float fadeDuration = Mathf.Max(0f, _riseDuration - _fadeStartTime);
         _sequence.Insert(_fadeStartTime, DOTween.To(() => _damageText.alpha, alpha => _damageText.alpha = alpha, 0f, fadeDuration));
 
-        // 끝나면 오브젝트를 지운다.
-        _sequence.OnComplete(() => Destroy(gameObject));
+        // 끝나면 오브젝트를 풀로 돌려보낸다.
+        _sequence.OnComplete(() => LeanPool.Despawn(this));
     }
 
     private void KillSequence()
