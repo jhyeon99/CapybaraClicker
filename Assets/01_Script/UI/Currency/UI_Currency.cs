@@ -41,7 +41,7 @@ public class UI_Currency : MonoBehaviour
 
     private void Refresh()
     {
-        // 현재 골드를 천 단위 쉼표 형식으로 텍스트에 넣는다.
-        _goldText.text = GameManager.Instance.Gold.ToString("N0");
+        // 현재 골드를 단위를 붙여 줄인 형식으로 텍스트에 넣는다.
+        _goldText.text = GameManager.Instance.Gold.ToFormattedString();
     }
 }
