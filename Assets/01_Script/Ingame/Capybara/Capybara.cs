@@ -22,8 +22,8 @@ public class Capybara : MonoBehaviour
             return;
         }
 
-        // 데미지만큼 골드를 올린다.
-        CurrencyManager.Instance.Add(CurrencyType.Gold, damage);
+        // 데미지를 골드 재화로 만들어 더한다.
+        CurrencyManager.Instance.Add(new Currency(CurrencyType.Gold, damage));
 
         // 이번 타격 정보를 묶어 모든 피드백에 전달한다.
         ClickInfo clickInfo = new ClickInfo(damage, hitPosition, clickType);
