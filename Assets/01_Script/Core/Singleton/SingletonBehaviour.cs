@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // 씬에 하나만 두는 매니저가 상속하는 싱글톤 공통 클래스.
-// T에는 상속하는 클래스 자신을 넣는다. 예: public class GameManager : SingletonBehaviour<GameManager>
+// T에는 상속하는 클래스 자신을 넣는다. 예: public class UpgradeManager : SingletonBehaviour<UpgradeManager>
 public abstract class SingletonBehaviour<T> : MonoBehaviour
     where T : SingletonBehaviour<T>
 {
