@@ -10,16 +10,16 @@ Manager가 들고 있는 값을 저장 약속(`I<이름>Repository`)과 PlayerPr
 ## 먼저 읽을 것
 
 - `CLAUDE.md`
-- `Assets/01_Script/Outgame/Currency/Domain/ICurrencyRepository.cs`: 약속의 기준. 저장 방법이 나오지 않는다.
-- `Assets/01_Script/Outgame/Currency/Repository/PlayerPrefsCurrencyRepository.cs`: 구현의 기준. 키 만들기, 문화권 고정, 기본값 처리.
-- `Assets/01_Script/Outgame/Currency/Manager/CurrencyManager.cs`: 연결의 기준. 약속 필드, 만드는 한 줄, 시작할 때 불러오기, 바뀔 때 저장.
+- `Assets/01_Script/Outgame/Currency/4.Domain/ICurrencyRepository.cs`: 약속의 기준. 저장 방법이 나오지 않는다.
+- `Assets/01_Script/Outgame/Currency/5.Repository/PlayerPrefsCurrencyRepository.cs`: 구현의 기준. 키 만들기, 문화권 고정, 기본값 처리.
+- `Assets/01_Script/Outgame/Currency/3.Manager/CurrencyManager.cs`: 연결의 기준. 약속 필드, 만드는 한 줄, 시작할 때 불러오기, 바뀔 때 저장.
 
 ## 작업 순서
 
 1. 저장할 값과, 그 값을 들고 있는 Manager를 확인한다.
 2. 약속(`I<이름>Repository`)의 메서드와 매개변수를 먼저 보고하고 승인을 받는다. 승인 전에는 파일을 만들지 않는다.
 3. 약속에 PlayerPrefs나 키 같은 저장 방법이 들어가야 하는 요청이면 만들지 말고 멈춰서 이유를 보고한다.
-4. 승인 뒤 약속은 그 기능 폴더의 `Domain`에, PlayerPrefs 구현(`PlayerPrefs<이름>Repository`)은 `Repository`에 만든다.
+4. 승인 뒤 약속은 그 기능 폴더의 `4.Domain`에, PlayerPrefs 구현(`PlayerPrefs<이름>Repository`)은 `5.Repository`에 만든다. 폴더가 없으면 이 번호 이름으로 Unity에서 만든다.
 5. Manager에 연결하라는 요청이 있으면, 약속 타입의 필드로 들고 구현 클래스 이름은 그 필드를 만드는 한 줄에만 쓴다. 요청이 없으면 Manager를 고치지 않는다.
 6. 검사한다.
    - 서식 검사: `dotnet format Tools/Lint/Lint.csproj --verify-no-changes --severity warn` (pre-commit 훅과 같은 명령). 오류가 나면 새 파일의 서식을 고치고 다시 돌린다.
