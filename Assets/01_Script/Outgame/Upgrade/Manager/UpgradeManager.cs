@@ -13,7 +13,19 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
     private IUpgradeRepository _repository;
 
     // 레벨이 오를 때마다 오른 뒤의 업그레이드를 담아 호출되는 이벤트.
-    public event Action<Upgrade> OnUpgradeChanged;
+    public event Action<IReadOnlyUpgrade> OnUpgradeChanged;
+
+    // 클릭 파워: (1 + 귤 간식) × (1 + 온천 힐링 / 100) × (1 + 황금 카피바라 / 100). 읽을 때마다 계산한다.
+    public double ClickPower =>
+        (1 + Get(UpgradeType.ClickFlat).Effect)
+        * (1 + Get(UpgradeType.ClickPercent).Effect / 100)
+        * (1 + Get(UpgradeType.AllPercent).Effect / 100);
+
+    // 자동 파워: (1 + 오리 친구) × (1 + 카피바라 모자 / 100) × (1 + 황금 카피바라 / 100). 읽을 때마다 계산한다.
+    public double AutoPower =>
+        (1 + Get(UpgradeType.AutoFlat).Effect)
+        * (1 + Get(UpgradeType.AutoPercent).Effect / 100)
+        * (1 + Get(UpgradeType.AllPercent).Effect / 100);
 
     protected override void OnAwake()
     {
@@ -24,16 +36,16 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
         _upgrades = CreateUpgrades(_specTable, _repository);
     }
 
-    public Upgrade Get(UpgradeType type)
+    public IReadOnlyUpgrade Get(UpgradeType type)
     {
-        // 해당 종류의 업그레이드를 돌려준다.
+        // 해당 종류의 업그레이드를 읽기 전용으로 돌려준다.
         return _upgrades[(int)type];
     }
 
     public bool TryLevelUp(UpgradeType type)
     {
         // 해당 종류의 레벨을 올린다. 최대 레벨이면 알리지 않고 끝낸다.
-        Upgrade upgrade = Get(type);
+        Upgrade upgrade = _upgrades[(int)type];
         if (!upgrade.TryLevelUp())
         {
             return false;
