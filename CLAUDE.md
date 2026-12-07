@@ -32,7 +32,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - 새 에셋은 `Assets` 아래의 기존 번호 폴더에 둔다. 스크립트는 `Assets/01_Script`, 기획 값은 `Assets/07_Data`에 둔다.
 - 프리팹은 `Assets/02_Prefab`의 `Ingame`(Stage, Capybara, Duck, DamageFloater, HitEffect)과 `UI`(HUD, UI_UpgradeItem, UI_Login, UI_AttendancePopup)로 나눈다. `Assets/04_Animation`의 클립과 Animator Controller는 요청 없이 고치지 않는다.
-- 씬의 Hierarchy는 `--- Manager ---`, `--- Click ---`, `--- Game ---`, `--- UI ---`, `--- Sound ---` 묶음으로 나뉜다. 새 오브젝트도 맞는 묶음 아래에 둔다. Main Camera와 Global Light 2D는 묶음 밖에, BGM은 Sound 아래에, EventSystem과 HUD는 UI 아래에 있다.
+- 씬의 Hierarchy는 `--- Manager ---`, `--- Click ---`, `--- Game ---`, `--- UI ---`, `--- Sound ---` 묶음으로 나뉜다. 새 오브젝트도 맞는 묶음 아래에 둔다. 단, 씬이 바뀌어도 남는 `AccountManager`는 `DontDestroyOnLoad`를 쓰므로 `LoginScene`의 루트에 둔다. Main Camera와 Global Light 2D는 묶음 밖에, BGM은 Sound 아래에, EventSystem과 HUD는 UI 아래에 있다.
 - 자주 생기고 사라지는 연출 오브젝트(DamageFloater, HitEffect)는 LeanPool(`Assets/Plugins/CW/LeanPool`)의 `LeanPool.Spawn`/`Despawn`으로 다시 쓴다. 풀은 `--- Manager ---` 아래의 `Pool_*` 오브젝트(`LeanGameObjectPool`)다.
 - Stage, Capybara, Duck 프리팹은 `--- Game ---` 아래에 있다. Capybara의 루트에 Box Collider 2D가 있고 자식 `Visual`에 Sprite Renderer와 Animator가 있다.
 - Unity가 생성한 파일과 폴더(`*.csproj`, `*.sln`, `Library`, `Temp`, `Logs`, `UserSettings`)는 손으로 고치지 않는다. 씬·프리팹 수정과 에셋 이동은 Unity Editor에서 하고 `.meta` 파일은 에셋과 함께 관리한다.
