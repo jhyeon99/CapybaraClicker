@@ -1,8 +1,12 @@
 using System;
+using UnityEngine;
+using UnityEngine.SceneManagement;
 
 // 재화 종류별 잔액을 배열 하나에 들고 더하기와 빼기를 맡는 싱글톤 클래스.
 public class CurrencyManager : SingletonBehaviour<CurrencyManager>
 {
+    private const string LoginSceneName = "LoginScene";
+
     private readonly Currency[] _balances = new Currency[(int)CurrencyType.Count];
 
     // 잔액을 저장하고 불러오는 저장소.
@@ -13,8 +17,20 @@ public class CurrencyManager : SingletonBehaviour<CurrencyManager>
 
     protected override void OnAwake()
     {
-        // 저장소를 만든다.
-        _repository = new PlayerPrefsCurrencyRepository();
+        // 로그인한 계정이 없으면(게임 씬을 바로 플레이) 경고를 남기고 LoginScene을 연다.
+        AccountManager account = AccountManager.Instance;
+        if (account == null || !account.IsLoggedIn)
+        {
+            Debug.LogWarning("로그인한 계정이 없어 LoginScene을 엽니다.");
+            SceneManager.LoadScene(LoginSceneName);
+
+            // 씬이 바뀌기 전까지 다른 컴포넌트가 읽을 수 있게 0으로 채운다.
+            LoadBalances();
+            return;
+        }
+
+        // 로그인한 계정의 이메일로 저장소를 만든다.
+        _repository = new PlayerPrefsCurrencyRepository(account.Email);
 
         // 저장된 잔액으로 배열을 채운다.
         LoadBalances();
@@ -22,10 +38,11 @@ public class CurrencyManager : SingletonBehaviour<CurrencyManager>
 
     private void LoadBalances()
     {
-        // 재화 종류마다 저장소에서 잔액을 불러와 배열에 넣는다.
+        // 재화 종류마다 저장소에서 잔액을 불러와 배열에 넣는다. 저장소가 없으면 0을 넣는다.
         for (int i = 0; i < _balances.Length; i++)
         {
-            _balances[i] = _repository.Load((CurrencyType)i);
+            CurrencyType type = (CurrencyType)i;
+            _balances[i] = _repository != null ? _repository.Load(type) : new Currency(type, 0);
         }
     }
 
@@ -47,8 +64,8 @@ public class CurrencyManager : SingletonBehaviour<CurrencyManager>
         int index = (int)amount.Type;
         _balances[index] += amount;
 
-        // 바뀐 종류의 잔액만 저장한다.
-        _repository.Save(_balances[index]);
+        // 바뀐 종류의 잔액만 저장한다. 저장소가 없으면 건너뛴다.
+        _repository?.Save(_balances[index]);
 
         // 바뀐 뒤의 잔액을 구독자에게 알린다.
         OnCurrencyChanged?.Invoke(_balances[index]);
@@ -72,8 +89,8 @@ public class CurrencyManager : SingletonBehaviour<CurrencyManager>
         // 해당 종류의 잔액을 뺀다.
         _balances[index] -= amount;
 
-        // 바뀐 종류의 잔액만 저장한다.
-        _repository.Save(_balances[index]);
+        // 바뀐 종류의 잔액만 저장한다. 저장소가 없으면 건너뛴다.
+        _repository?.Save(_balances[index]);
 
         // 바뀐 뒤의 잔액을 구독자에게 알린다.
         OnCurrencyChanged?.Invoke(_balances[index]);

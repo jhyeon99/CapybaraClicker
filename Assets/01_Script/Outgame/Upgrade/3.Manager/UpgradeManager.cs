@@ -1,10 +1,13 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 // 다섯 종류의 업그레이드를 만들어 들고, 레벨 올리기를 맡는 싱글톤 클래스.
 public class UpgradeManager : SingletonBehaviour<UpgradeManager>
 {
+    private const string LoginSceneName = "LoginScene";
+
     [SerializeField] private UpgradeSpecTableSO _specTable;
 
     private Upgrade[] _upgrades;
@@ -29,8 +32,20 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
 
     protected override void OnAwake()
     {
-        // 레벨을 저장하고 불러올 저장소를 만든다.
-        _repository = new PlayerPrefsUpgradeRepository();
+        // 로그인한 계정이 없으면(게임 씬을 바로 플레이) 경고를 남기고 LoginScene을 연다.
+        AccountManager account = AccountManager.Instance;
+        if (account == null || !account.IsLoggedIn)
+        {
+            Debug.LogWarning("로그인한 계정이 없어 LoginScene을 엽니다.");
+            SceneManager.LoadScene(LoginSceneName);
+
+            // 씬이 바뀌기 전까지 다른 컴포넌트가 읽을 수 있게 레벨 0으로 만든다.
+            _upgrades = CreateUpgrades(_specTable, null);
+            return;
+        }
+
+        // 로그인한 계정의 이메일로 저장소를 만든다.
+        _repository = new PlayerPrefsUpgradeRepository(account.Email);
 
         // 표의 줄마다 저장된 레벨의 업그레이드를 만든다.
         _upgrades = CreateUpgrades(_specTable, _repository);
@@ -51,8 +66,8 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
             return false;
         }
 
-        // 오른 종류의 레벨만 저장한다.
-        _repository.SaveLevel(upgrade.Type, upgrade.Level);
+        // 오른 종류의 레벨만 저장한다. 저장소가 없으면 건너뛴다.
+        _repository?.SaveLevel(upgrade.Type, upgrade.Level);
 
         // 오른 뒤의 업그레이드를 구독자에게 알린다.
         OnUpgradeChanged?.Invoke(upgrade);
@@ -72,9 +87,10 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
         List<string> duplicated = new List<string>();
         for (int i = 0; i < table.Specs.Count; i++)
         {
-            // 저장된 레벨을 불러와 0부터 최대 레벨 사이로 자른다.
+            // 저장된 레벨을 불러와 0부터 최대 레벨 사이로 자른다. 저장소가 없으면 0이다.
             UpgradeSpec spec = table.Specs[i];
-            int level = Math.Clamp(repository.LoadLevel(spec.Type), 0, Math.Max(0, spec.MaxLevel));
+            int savedLevel = repository != null ? repository.LoadLevel(spec.Type) : 0;
+            int level = Math.Clamp(savedLevel, 0, Math.Max(0, spec.MaxLevel));
 
             // 이미 같은 종류가 들어 있으면 겹친 종류로 모으고 넘어간다.
             Upgrade upgrade = new Upgrade(spec, level);
