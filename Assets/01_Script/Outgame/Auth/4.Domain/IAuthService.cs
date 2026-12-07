@@ -2,11 +2,11 @@
 public interface IAuthService
 {
     // 새 계정을 가입시킨다. 이미 있는 이메일이면 실패 결과를 돌려준다.
-    AuthResult SignUp(Account account);
+    AuthResult Register(Account account);
 
     // 계정으로 로그인한다. 없는 이메일이거나 비밀번호가 다르면 실패 결과를 돌려준다.
-    AuthResult SignIn(Account account);
+    AuthResult Login(Account account);
 
     // 로그아웃한다.
-    void SignOut();
+    void Logout();
 }
