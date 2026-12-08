@@ -103,11 +103,11 @@
 Assets/01_Script/Outgame/Attendance/
   2.UseCase/     ClaimAttendanceUseCase
   3.Manager/     AttendanceManager
-  4.Domain/      Attendance, IReadOnlyAttendance, AttendanceRewardTableSO,
-                 IAttendanceRepository, IClock
-  5.Repository/  PlayerPrefsAttendanceRepository, SystemClock
+  4.Domain/      Attendance, IReadOnlyAttendance, AttendanceReward, AttendanceRewardTableSO,
+                 IAttendanceRepository, IClock, SystemClock
+  5.Repository/  PlayerPrefsAttendanceRepository
 Assets/01_Script/UI/Attendance/
-  UI_AttendancePopup
+  UI_AttendancePopup, UI_AttendanceButton
 Assets/01_Script/Tests/Editor/Attendance/
   출석 규칙 단위 테스트
 ```
