@@ -31,12 +31,12 @@ HUD의 출석 버튼을 누르면 출석 창이 열리고, 7칸에 보상 표의
 
 ### 지나가는 계층
 
-- 4.Domain: `Attendance`(생성자, `CanClaim`, `GetClaimableDay`, `GetCheckedCount`), `IReadOnlyAttendance`, `AttendanceReward`, `AttendanceRewardTableSO`(`GetReward`, `Validate`), `IAttendanceRepository`(`Load`), `IClock`, `SystemClock`
+- 4.Domain: `Attendance`(생성자, `CanClaim`, `GetClaimableDay`, `GetCheckedCount`), `IReadOnlyAttendance`, `AttendanceReward`, `AttendanceRewardTable`(`GetReward`, `Validate`), `IAttendanceRepository`(`Load`), `IClock`, `SystemClock`
 - 5.Repository: `PlayerPrefsAttendanceRepository`(생성자, `Load`)
 - 3.Manager: `AttendanceManager`(`CanClaim`, `ClaimableDay`, `CheckedCount`, `GetReward`, `OnAwake`의 표 검사와 로그인 확인)
 - 2.UseCase: `ClaimAttendanceUseCase.CanExecute`
 - UI: `UI_AttendancePopup`(그리기, 닫기), `UI_AttendanceButton`(누르면 열기)
-- 데이터: `Assets/07_Data/AttendanceRewardTable.asset`(사람이 Editor에서 만든다)
+- 5.Repository: `AttendanceRewardCsvParser`(서버 CSV → 표). 데이터는 서버가 준다.
 
 ### 구현 때 확인할 것
 
@@ -53,8 +53,8 @@ HUD의 출석 버튼을 누르면 출석 창이 열리고, 7칸에 보상 표의
 - Given 3칸·마지막 수령 7일 전, When 오늘로 묻는다, Then 받을 수 있고 오늘 받을 칸은 4다(누적 출석).
 - Given 마지막 수령이 오늘 0시, When 오늘 14시 30분으로 묻는다, Then 받을 수 없다(날짜만 비교).
 - Given `ClaimedCount`가 -1 또는 7, When `Attendance`를 만든다, Then `ArgumentOutOfRangeException`이다.
-- Given `AttendanceRewardTable.asset`, When 1·3·7일차를 읽는다, Then 젬 10, 골드 1,000,000, 젬 1000이다.
-- Given 줄 7개·금액 모두 0 초과·종류 Gold 또는 Gem인 표, When 검사한다, Then 틀린 점이 없다. `AttendanceRewardTable.asset`도 틀린 점이 없다.
+- Given 서버 CSV로 만든 표, When 1·3·7일차를 읽는다, Then 젬 10, 골드 1,000,000, 젬 1000이다.
+- Given 줄 7개·금액 모두 0 초과·종류 Gold 또는 Gem인 표, When 검사한다, Then 틀린 점이 없다. 서버 CSV로 만든 표도 틀린 점이 없다.
 - Given 줄이 6개 또는 8개인 표, When 검사한다, Then 줄 수가 7이어야 한다는 이유가 나온다.
 - Given 금액이 0·음수·NaN인 줄, When 검사한다, Then 그 칸 번호가 든 이유가 나온다.
 - Given 종류가 `Count`인 줄, When 검사한다, Then 그 칸 번호가 든 이유가 나온다.
@@ -69,7 +69,7 @@ HUD의 출석 버튼을 누르면 출석 창이 열리고, 7칸에 보상 표의
 - Given 3일차·6일차·7일차 칸, When `Coin` 아이콘을 본다, Then 3일차는 골드, 나머지는 젬 아이콘이다.
 - Given 출석 창이 열렸다, When `CloseButton`을 누른다, Then 창이 닫힌다. 다시 출석 버튼을 누르면 다시 열린다.
 - Given 로그인 없이 `SampleScene`을 바로 Play한다, When 시작한다, Then 경고 로그가 남고 `LoginScene`이 열린다.
-- Given 보상 표 에셋의 줄을 6개로 줄였다, When `SampleScene`을 Play한다, Then 시작할 때 Console에 틀린 점이 적힌 예외가 난다. 되돌리면 정상으로 열린다.
+- Given 서버 CSV를 6줄로 줄였다, When `SampleScene`을 Play한다, Then 시작할 때 Console에 틀린 점이 적힌 예외가 난다. 되돌리면 정상으로 열린다.
 
 
 

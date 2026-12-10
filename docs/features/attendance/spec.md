@@ -27,14 +27,14 @@
 
 ## 보상
 
-기획 값 테이블 `AttendanceRewardTableSO`(에셋 `Assets/07_Data/AttendanceRewardTable.asset`)에 칸마다 재화 종류와 금액을 둔다.
+보상은 ScriptableObject가 아니라 서버가 내려 주는 CSV(머리글 `Day,Type,Amount`)를 CsvHelper로 읽어 `AttendanceRewardTable`로 만든다. 칸마다 재화 종류(`Gold`·`Gem`)와 금액을 담는다. CSV 글을 가져오는 일은 서버 주소가 정해지면 붙이고, 지금은 `AttendanceRewardCsvParser.Parse(string)`까지 만든다.
 
 | 칸 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 재화 | 젬 | 젬 | 골드 | 젬 | 젬 | 젬 | 젬 |
 | 금액 | 10 | 20 | 1,000,000 | 50 | 100 | 500 | 1000 |
 
-- 테이블은 7줄이어야 한다. 아니면 매니저가 시작할 때 예외로 알린다(프리팹의 `Slot1~7`이 7칸으로 고정되어 있다).
+- 표는 1~7일차가 한 줄씩 모두 있어야 한다(줄 순서는 상관없다). 아니면 매니저가 시작할 때 예외로 알린다(프리팹의 `Slot1~7`이 7칸으로 고정되어 있다).
 - 화면은 테이블을 읽어 칸의 `Day`("N일차"), `Amount`, `Coin` 아이콘(골드·젬 스프라이트)을 채운다. 프리팹에 적힌 글자는 쓰지 않는다.
 - 재화 지급은 `CurrencyManager.Add`로만 한다.
 
@@ -103,9 +103,9 @@
 Assets/01_Script/Outgame/Attendance/
   2.UseCase/     ClaimAttendanceUseCase
   3.Manager/     AttendanceManager
-  4.Domain/      Attendance, IReadOnlyAttendance, AttendanceReward, AttendanceRewardTableSO,
+  4.Domain/      Attendance, IReadOnlyAttendance, AttendanceReward, AttendanceRewardTable,
                  IAttendanceRepository, IClock, SystemClock
-  5.Repository/  PlayerPrefsAttendanceRepository
+  5.Repository/  PlayerPrefsAttendanceRepository, AttendanceRewardCsvParser
 Assets/01_Script/UI/Attendance/
   UI_AttendancePopup, UI_AttendanceButton
 Assets/01_Script/Tests/Editor/Attendance/

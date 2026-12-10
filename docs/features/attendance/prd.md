@@ -9,7 +9,7 @@
 - 하루의 기준: 정의서에 없다. 기기 현지 시간의 자정이고 날짜만 비교한다. 현재 시각은 `IClock`으로 받는다(ADR-1, ADR-4).
 - 수령: 정의서는 "오늘 받을 칸에서 보상 수령을 누른다"다. 이 문서는 창 아래 `ClaimButton` 하나로 오늘 칸을 받는다. 받아도 창은 닫히지 않는다.
 - 체크: 7일차를 받은 당일에는 7칸 모두 받음으로 보인다.
-- 보상: 정의서는 "골드나 젬"이다. 칸마다 종류와 금액을 `AttendanceRewardTable.asset`에서 읽고, 표가 7줄이 아니면 시작할 때 예외로 알린다(ADR-2).
+- 보상: 정의서는 "골드나 젬"이다. 칸마다 종류와 금액을 서버가 준 CSV에서 읽고, 표가 7줄이 아니면 시작할 때 예외로 알린다(ADR-2).
 - 저장: 정의서에 없다. 계정(이메일)마다 `PlayerPrefs`에 로컬 저장한다(ADR-7).
 
 ## 1. 개요
@@ -24,7 +24,7 @@
   - 받은 적이 없거나 `오늘 > 마지막 수령일`일 때만 받는다. 시계를 마지막 수령일보다 이전으로 돌리면 받을 수 없다.
   - 7일차를 받으면 받은 칸 수가 0으로 돌아간다. 받은 당일에는 7칸 모두 받은 상태로 보인다.
   - 창을 열 때와 "보상 수령"을 누를 때 현재 시각으로 다시 판정한다.
-  - 보상은 `AttendanceRewardTableSO`(`Assets/07_Data/AttendanceRewardTable.asset`)에서 읽고 `CurrencyManager.Add`로 지급한다.
+  - 보상은 서버가 준 CSV(`AttendanceRewardCsvParser`, CsvHelper)에서 읽어 `AttendanceRewardTable`로 만들고 `CurrencyManager.Add`로 지급한다.
   - 계정(이메일)마다 `PlayerPrefs`에 저장한다. 받은 칸 수(0~6)와 마지막 수령일(`yyyy-MM-dd`) 두 값이다.
 - 성공 기준:
   - Console에 컴파일 오류가 없다.
@@ -66,7 +66,7 @@
 
 - 관련 위치: `spec.md` 「보상」(테이블이 7줄이 아니면 매니저가 시작할 때 예외로 알린다)
 - Context: `spec.md`는 시작할 때 예외로 알린다는 결과만 정했고, 검사 규칙을 어디에 둘지는 정하지 않았다. 매니저는 `MonoBehaviour` 싱글톤이라 EditMode로 확인하기 어렵다.
-- Decision: `AttendanceRewardTableSO.Validate(table)`에 검사 규칙을 둔다. 예외를 던지지 않고 틀린 점을 모두 모아 목록으로 돌려주며, 빈 목록이면 통과다. 검사 항목은 다음 셋이다.
+- Decision: `AttendanceRewardTable.Validate(table)`에 검사 규칙을 둔다. 예외를 던지지 않고 틀린 점을 모두 모아 목록으로 돌려주며, 빈 목록이면 통과다. 검사 항목은 다음 셋이다.
   - 줄 수가 7인가
   - 재화 종류가 Gold·Gem인가
   - 금액이 0보다 큰 유한한 수인가
@@ -136,7 +136,7 @@
                                        GetCheckedCount(today), Claim(today)
       IReadOnlyAttendance.cs           읽기 전용 약속 (Claim 없음)
       AttendanceReward.cs              보상 한 줄 [Serializable]: _type, _amount
-      AttendanceRewardTableSO.cs       Rewards, GetReward(day) → Currency, static Validate(table)
+      AttendanceRewardTable.cs         Rewards, GetReward(day) → Currency, static Validate(table)
       IAttendanceRepository.cs         Load() → Attendance, Save(IReadOnlyAttendance)
       IClock.cs, SystemClock.cs        Now (ADR-1)
     5.Repository/
@@ -146,7 +146,7 @@
     UI_AttendanceButton.cs             누르면 열기, Start에서 자동 열기 (ADR-5)
   Assets/01_Script/Tests/Editor/Attendance/
     AttendanceTests.cs, AttendanceRewardTableTests.cs
-  Assets/07_Data/AttendanceRewardTable.asset
+  Assets/Plugins/CsvHelper/CsvHelper.dll   CSV 읽기 라이브러리
   ```
 
   - 저장소는 `Load`가 엔티티 하나를 통째로 돌려주고 `Save`도 통째로 저장한다. 받은 칸 수와 날짜는 늘 함께 바뀐다.
@@ -184,7 +184,7 @@
 | 출석 | Attendance / AttendanceManager | 하루 한 번 보상을 받는 기능과 그 매니저 |
 | 받은 칸 수 | ClaimedCount | 이번 바퀴에서 받은 칸 수. 0~6. 7일차를 받으면 0으로 돌아간다 |
 | 마지막 수령일 | LastClaimDate | 시각 없는 날짜. 없으면 받은 적 없음 |
-| 출석 보상 표 | AttendanceRewardTableSO | 7칸 보상 기획 값(`AttendanceRewardTable.asset`) |
+| 출석 보상 표 | AttendanceRewardTable | 서버 CSV로 만드는 7칸 보상 값 |
 | 보상 수령 | Claim / ClaimAttendanceUseCase | 오늘 칸의 보상을 받는 동작 |
 | 골드·젬 | CurrencyType.Gold·Gem | 보상 종류 |
 | 재화 | Currency | 종류와 금액을 가진 값 객체 |
