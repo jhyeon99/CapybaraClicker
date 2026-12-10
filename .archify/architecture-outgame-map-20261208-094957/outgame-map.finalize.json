@@ -1,0 +1,1639 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "startedAt": "2026-12-08T00:51:27.651Z",
+  "specification": {
+    "path": "C:\\Users\\ccwcs\\Github\\CapybaraClicker\\.archify\\architecture-outgame-map-20261208-094957\\candidate.json",
+    "sha256": "597426b7b260a8ba7ac361d3c3df8ad78c4dccb347b064ea00bff8f4ed8e71e5",
+    "bytes": 18982
+  },
+  "artifact": {
+    "path": "C:\\Users\\ccwcs\\Github\\CapybaraClicker\\.archify\\architecture-outgame-map-20261208-094957\\outgame-map.html",
+    "sha256": "de1c70b0f3a287fa8594092e2e44a76e645da6e4f6775be6071b82ec78e168bf",
+    "bytes": 1015824
+  },
+  "stages": {
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\ccwcs\\Github\\CapybaraClicker\\.claude\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "architecture",
+        "C:\\Users\\ccwcs\\Github\\CapybaraClicker\\.archify\\architecture-outgame-map-20261208-094957\\candidate.json",
+        "C:\\Users\\ccwcs\\Github\\CapybaraClicker\\.archify\\architecture-outgame-map-20261208-094957\\outgame-map.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "C:\\Users\\ccwcs\\Github\\CapybaraClicker",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "597426b7b260a8ba7ac361d3c3df8ad78c4dccb347b064ea00bff8f4ed8e71e5",
+          "bytes": 18982
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 1213,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\ccwcs\\Github\\CapybaraClicker\\.claude\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "architecture",
+        "C:\\Users\\ccwcs\\Github\\CapybaraClicker\\.archify\\architecture-outgame-map-20261208-094957\\candidate.json",
+        "C:\\Users\\ccwcs\\Github\\CapybaraClicker\\.archify\\architecture-outgame-map-20261208-094957\\outgame-map.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "C:\\Users\\ccwcs\\Github\\CapybaraClicker",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "358169aa-81bd-4df1-af13-f7f6267a4875",
+        "ok": true,
+        "command": "deliver",
+        "type": "architecture",
+        "input": "C:\\Users\\ccwcs\\Github\\CapybaraClicker\\.archify\\architecture-outgame-map-20261208-094957\\candidate.json",
+        "output": "C:\\Users\\ccwcs\\Github\\CapybaraClicker\\.archify\\architecture-outgame-map-20261208-094957\\outgame-map.html",
+        "specification": {
+          "sha256": "597426b7b260a8ba7ac361d3c3df8ad78c4dccb347b064ea00bff8f4ed8e71e5",
+          "bytes": 18982
+        },
+        "artifact": {
+          "sha256": "de1c70b0f3a287fa8594092e2e44a76e645da6e4f6775be6071b82ec78e168bf",
+          "bytes": 1015824
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "evidence": {
+          "verified": true,
+          "repository": "https://github.com/jhyeon99/CapybaraClicker",
+          "revision": "b94c69edb3df02e03506bd5d309f8cef1e98155a",
+          "references": 27,
+          "linkMode": "local-only"
+        },
+        "updateNotice": {
+          "embedded": true,
+          "installedVersion": "3.3.4",
+          "availableVersion": "3.3.5"
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      }
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 167,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\ccwcs\\Github\\CapybaraClicker\\.claude\\skills\\archify\\bin\\archify.mjs",
+        "check",
+        "C:\\Users\\ccwcs\\Github\\CapybaraClicker\\.archify\\architecture-outgame-map-20261208-094957\\outgame-map.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "C:\\Users\\ccwcs\\Github\\CapybaraClicker\\.archify\\architecture-outgame-map-20261208-094957\\outgame-map.html",
+        "artifact": {
+          "sha256": "de1c70b0f3a287fa8594092e2e44a76e645da6e4f6775be6071b82ec78e168bf",
+          "bytes": 1015824
+        },
+        "checks": [
+          {
+            "name": "single_svg",
+            "ok": true,
+            "details": [
+              "found 1 <svg> block(s)"
+            ]
+          },
+          {
+            "name": "finite_svg",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "orthogonal_arrows",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "label_route_clearance",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_crossings",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_corridors",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "container_border_runs",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "route_rhythm",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "legend_clearance",
+            "ok": true,
+            "details": []
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "showcase",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "metrics": {
+            "properCrossings": 0,
+            "resolvedCrossovers": 22,
+            "ambiguousCorridors": 0,
+            "arrowheadCollisions": 0,
+            "containerBorderRuns": 0,
+            "labelRouteClearanceIssues": 0,
+            "labelCanvasOverflowIssues": 0,
+            "minLabelRouteClearance": 5.5,
+            "desktopReadabilityIssues": 0,
+            "viewportHeightIssues": 0,
+            "minProjectedNodeTextPx": 6.002229654403568,
+            "maxBends": 4,
+            "routesOverSuggestedBends": 4,
+            "maxStretch": 1.146,
+            "routesOverSuggestedStretch": 0,
+            "minSegmentPx": 14,
+            "minInteriorSegmentPx": 60,
+            "shortSegmentCount": 2,
+            "shortEndpointSegmentCount": 2,
+            "shortInteriorSegmentCount": 0,
+            "microSegmentCount": 0
+          },
+          "suggestedLimits": {
+            "bendsPerRelationship": 2,
+            "stretch": 1.35,
+            "segmentPx": 16,
+            "microSegmentPx": 8
+          },
+          "routeReview": {
+            "crossings": [
+              {
+                "left": {
+                  "id": "clicker-power",
+                  "from": "clicker",
+                  "to": "upgrade-manager",
+                  "label": "ClickPower 읽기",
+                  "collectionIndex": 2,
+                  "artifactIndex": 3
+                },
+                "right": {
+                  "id": "capybara-add",
+                  "from": "capybara",
+                  "to": "currency-manager",
+                  "label": "Add(골드)",
+                  "collectionIndex": 4,
+                  "artifactIndex": 5
+                },
+                "point": [
+                  347,
+                  292
+                ]
+              },
+              {
+                "left": {
+                  "id": "clicker-power",
+                  "from": "clicker",
+                  "to": "upgrade-manager",
+                  "label": "ClickPower 읽기",
+                  "collectionIndex": 2,
+                  "artifactIndex": 3
+                },
+                "right": {
+                  "id": "item-currency-sub",
+                  "from": "ui-upgrade-item",
+                  "to": "currency-manager",
+                  "label": "OnCurrencyChanged 구독",
+                  "collectionIndex": 11,
+                  "artifactIndex": 12
+                },
+                "point": [
+                  347,
+                  246
+                ]
+              },
+              {
+                "left": {
+                  "id": "clicker-power",
+                  "from": "clicker",
+                  "to": "upgrade-manager",
+                  "label": "ClickPower 읽기",
+                  "collectionIndex": 2,
+                  "artifactIndex": 3
+                },
+                "right": {
+                  "id": "usecase-spend",
+                  "from": "purchase-usecase",
+                  "to": "currency-manager",
+                  "label": "TrySpend",
+                  "collectionIndex": 12,
+                  "artifactIndex": 13
+                },
+                "point": [
+                  560.7306119615102,
+                  458
+                ]
+              },
+              {
+                "left": {
+                  "id": "clicker-power",
+                  "from": "clicker",
+                  "to": "upgrade-manager",
+                  "label": "ClickPower 읽기",
+                  "collectionIndex": 2,
+                  "artifactIndex": 3
+                },
+                "right": {
+                  "id": "currency-account",
+                  "from": "currency-manager",
+                  "to": "account-manager",
+                  "label": "Email 읽기 (저장 키)",
+                  "collectionIndex": 27,
+                  "artifactIndex": 28
+                },
+                "point": [
+                  657,
+                  458
+                ]
+              },
+              {
+                "left": {
+                  "id": "auto-power",
+                  "from": "auto-clicker",
+                  "to": "upgrade-manager",
+                  "label": "AutoPower 읽기",
+                  "collectionIndex": 3,
+                  "artifactIndex": 4
+                },
+                "right": {
+                  "id": "item-currency-sub",
+                  "from": "ui-upgrade-item",
+                  "to": "currency-manager",
+                  "label": "OnCurrencyChanged 구독",
+                  "collectionIndex": 11,
+                  "artifactIndex": 12
+                },
+                "point": [
+                  775,
+                  246
+                ]
+              },
+              {
+                "left": {
+                  "id": "auto-power",
+                  "from": "auto-clicker",
+                  "to": "upgrade-manager",
+                  "label": "AutoPower 읽기",
+                  "collectionIndex": 3,
+                  "artifactIndex": 4
+                },
+                "right": {
+                  "id": "usecase-spend",
+                  "from": "purchase-usecase",
+                  "to": "currency-manager",
+                  "label": "TrySpend",
+                  "collectionIndex": 12,
+                  "artifactIndex": 13
+                },
+                "point": [
+                  775,
+                  359
+                ]
+              },
+              {
+                "left": {
+                  "id": "auto-power",
+                  "from": "auto-clicker",
+                  "to": "upgrade-manager",
+                  "label": "AutoPower 읽기",
+                  "collectionIndex": 3,
+                  "artifactIndex": 4
+                },
+                "right": {
+                  "id": "currency-account",
+                  "from": "currency-manager",
+                  "to": "account-manager",
+                  "label": "Email 읽기 (저장 키)",
+                  "collectionIndex": 27,
+                  "artifactIndex": 28
+                },
+                "point": [
+                  775,
+                  387
+                ]
+              },
+              {
+                "left": {
+                  "id": "capybara-add",
+                  "from": "capybara",
+                  "to": "currency-manager",
+                  "label": "Add(골드)",
+                  "collectionIndex": 4,
+                  "artifactIndex": 5
+                },
+                "right": {
+                  "id": "item-currency-sub",
+                  "from": "ui-upgrade-item",
+                  "to": "currency-manager",
+                  "label": "OnCurrencyChanged 구독",
+                  "collectionIndex": 11,
+                  "artifactIndex": 12
+                },
+                "point": [
+                  561,
+                  246
+                ],
+                "sharedNode": "currency-manager"
+              },
+              {
+                "left": {
+                  "id": "item-upgrade-sub",
+                  "from": "ui-upgrade-item",
+                  "to": "upgrade-manager",
+                  "label": "OnUpgradeChanged 구독",
+                  "collectionIndex": 10,
+                  "artifactIndex": 11
+                },
+                "right": {
+                  "id": "item-currency-sub",
+                  "from": "ui-upgrade-item",
+                  "to": "currency-manager",
+                  "label": "OnCurrencyChanged 구독",
+                  "collectionIndex": 11,
+                  "artifactIndex": 12
+                },
+                "point": [
+                  789,
+                  246
+                ],
+                "sharedNode": "ui-upgrade-item"
+              },
+              {
+                "left": {
+                  "id": "item-upgrade-sub",
+                  "from": "ui-upgrade-item",
+                  "to": "upgrade-manager",
+                  "label": "OnUpgradeChanged 구독",
+                  "collectionIndex": 10,
+                  "artifactIndex": 11
+                },
+                "right": {
+                  "id": "usecase-spend",
+                  "from": "purchase-usecase",
+                  "to": "currency-manager",
+                  "label": "TrySpend",
+                  "collectionIndex": 12,
+                  "artifactIndex": 13
+                },
+                "point": [
+                  789,
+                  359
+                ]
+              },
+              {
+                "left": {
+                  "id": "item-upgrade-sub",
+                  "from": "ui-upgrade-item",
+                  "to": "upgrade-manager",
+                  "label": "OnUpgradeChanged 구독",
+                  "collectionIndex": 10,
+                  "artifactIndex": 11
+                },
+                "right": {
+                  "id": "currency-account",
+                  "from": "currency-manager",
+                  "to": "account-manager",
+                  "label": "Email 읽기 (저장 키)",
+                  "collectionIndex": 27,
+                  "artifactIndex": 28
+                },
+                "point": [
+                  789,
+                  387
+                ]
+              },
+              {
+                "left": {
+                  "id": "usecase-levelup",
+                  "from": "purchase-usecase",
+                  "to": "upgrade-manager",
+                  "label": "TryLevelUp",
+                  "collectionIndex": 13,
+                  "artifactIndex": 14
+                },
+                "right": {
+                  "id": "currency-account",
+                  "from": "currency-manager",
+                  "to": "account-manager",
+                  "label": "Email 읽기 (저장 키)",
+                  "collectionIndex": 27,
+                  "artifactIndex": 28
+                },
+                "point": [
+                  989,
+                  387
+                ]
+              },
+              {
+                "left": {
+                  "id": "login-spec-hint",
+                  "from": "ui-login",
+                  "to": "specs",
+                  "label": "안내문 묻기",
+                  "collectionIndex": 19,
+                  "artifactIndex": 20
+                },
+                "right": {
+                  "id": "usecase-account",
+                  "from": "login-usecase",
+                  "to": "account",
+                  "label": "new Account",
+                  "collectionIndex": 22,
+                  "artifactIndex": 23
+                },
+                "point": [
+                  1300,
+                  536
+                ]
+              },
+              {
+                "left": {
+                  "id": "login-spec-hint",
+                  "from": "ui-login",
+                  "to": "specs",
+                  "label": "안내문 묻기",
+                  "collectionIndex": 19,
+                  "artifactIndex": 20
+                },
+                "right": {
+                  "id": "usecase-auth",
+                  "from": "login-usecase",
+                  "to": "account-manager",
+                  "label": "Register · Login",
+                  "collectionIndex": 23,
+                  "artifactIndex": 24
+                },
+                "point": [
+                  1320,
+                  458
+                ]
+              },
+              {
+                "left": {
+                  "id": "login-spec-hint",
+                  "from": "ui-login",
+                  "to": "specs",
+                  "label": "안내문 묻기",
+                  "collectionIndex": 19,
+                  "artifactIndex": 20
+                },
+                "right": {
+                  "id": "currency-account",
+                  "from": "currency-manager",
+                  "to": "account-manager",
+                  "label": "Email 읽기 (저장 키)",
+                  "collectionIndex": 27,
+                  "artifactIndex": 28
+                },
+                "point": [
+                  1320,
+                  387
+                ]
+              },
+              {
+                "left": {
+                  "id": "login-spec-hint",
+                  "from": "ui-login",
+                  "to": "specs",
+                  "label": "안내문 묻기",
+                  "collectionIndex": 19,
+                  "artifactIndex": 20
+                },
+                "right": {
+                  "id": "upgrade-account",
+                  "from": "upgrade-manager",
+                  "to": "account-manager",
+                  "label": "Email 읽기 (저장 키)",
+                  "collectionIndex": 28,
+                  "artifactIndex": 29
+                },
+                "point": [
+                  1320,
+                  472
+                ]
+              },
+              {
+                "left": {
+                  "id": "login-email",
+                  "from": "ui-login",
+                  "to": "account-manager",
+                  "label": "Email 읽기",
+                  "collectionIndex": 20,
+                  "artifactIndex": 21
+                },
+                "right": {
+                  "id": "currency-account",
+                  "from": "currency-manager",
+                  "to": "account-manager",
+                  "label": "Email 읽기 (저장 키)",
+                  "collectionIndex": 27,
+                  "artifactIndex": 28
+                },
+                "point": [
+                  1417,
+                  387
+                ],
+                "sharedNode": "account-manager"
+              },
+              {
+                "left": {
+                  "id": "usecase-spec",
+                  "from": "login-usecase",
+                  "to": "specs",
+                  "label": "IsSatisfiedBy",
+                  "collectionIndex": 21,
+                  "artifactIndex": 22
+                },
+                "right": {
+                  "id": "currency-account",
+                  "from": "currency-manager",
+                  "to": "account-manager",
+                  "label": "Email 읽기 (저장 키)",
+                  "collectionIndex": 27,
+                  "artifactIndex": 28
+                },
+                "point": [
+                  1126,
+                  387
+                ]
+              },
+              {
+                "left": {
+                  "id": "usecase-spec",
+                  "from": "login-usecase",
+                  "to": "specs",
+                  "label": "IsSatisfiedBy",
+                  "collectionIndex": 21,
+                  "artifactIndex": 22
+                },
+                "right": {
+                  "id": "upgrade-account",
+                  "from": "upgrade-manager",
+                  "to": "account-manager",
+                  "label": "Email 읽기 (저장 키)",
+                  "collectionIndex": 28,
+                  "artifactIndex": 29
+                },
+                "point": [
+                  1126,
+                  472
+                ]
+              },
+              {
+                "left": {
+                  "id": "usecase-account",
+                  "from": "login-usecase",
+                  "to": "account",
+                  "label": "new Account",
+                  "collectionIndex": 22,
+                  "artifactIndex": 23
+                },
+                "right": {
+                  "id": "currency-account",
+                  "from": "currency-manager",
+                  "to": "account-manager",
+                  "label": "Email 읽기 (저장 키)",
+                  "collectionIndex": 27,
+                  "artifactIndex": 28
+                },
+                "point": [
+                  1210,
+                  387
+                ]
+              },
+              {
+                "left": {
+                  "id": "usecase-account",
+                  "from": "login-usecase",
+                  "to": "account",
+                  "label": "new Account",
+                  "collectionIndex": 22,
+                  "artifactIndex": 23
+                },
+                "right": {
+                  "id": "upgrade-account",
+                  "from": "upgrade-manager",
+                  "to": "account-manager",
+                  "label": "Email 읽기 (저장 키)",
+                  "collectionIndex": 28,
+                  "artifactIndex": 29
+                },
+                "point": [
+                  1300,
+                  472
+                ]
+              },
+              {
+                "left": {
+                  "id": "usecase-auth",
+                  "from": "login-usecase",
+                  "to": "account-manager",
+                  "label": "Register · Login",
+                  "collectionIndex": 23,
+                  "artifactIndex": 24
+                },
+                "right": {
+                  "id": "currency-account",
+                  "from": "currency-manager",
+                  "to": "account-manager",
+                  "label": "Email 읽기 (저장 키)",
+                  "collectionIndex": 27,
+                  "artifactIndex": 28
+                },
+                "point": [
+                  1310,
+                  387
+                ],
+                "sharedNode": "account-manager"
+              }
+            ],
+            "crowdedSides": [
+              {
+                "node": "currency-manager",
+                "label": "CurrencyManager",
+                "side": "right",
+                "relationships": 5,
+                "sidePx": 64,
+                "neededPx": 88
+              }
+            ],
+            "detours": [
+              {
+                "relationship": {
+                  "id": "item-currency-sub",
+                  "from": "ui-upgrade-item",
+                  "to": "currency-manager",
+                  "label": "OnCurrencyChanged 구독",
+                  "collectionIndex": 11,
+                  "artifactIndex": 12
+                },
+                "bends": 3,
+                "stretch": 1
+              },
+              {
+                "relationship": {
+                  "id": "login-spec-hint",
+                  "from": "ui-login",
+                  "to": "specs",
+                  "label": "안내문 묻기",
+                  "collectionIndex": 19,
+                  "artifactIndex": 20
+                },
+                "bends": 3,
+                "stretch": 1.116,
+                "directCorridorBlockers": [
+                  {
+                    "id": "login-usecase",
+                    "label": "LoginOrRegisterUseCase",
+                    "box": [
+                      1110,
+                      320,
+                      186,
+                      64
+                    ]
+                  }
+                ]
+              },
+              {
+                "relationship": {
+                  "id": "usecase-account",
+                  "from": "login-usecase",
+                  "to": "account",
+                  "label": "new Account",
+                  "collectionIndex": 22,
+                  "artifactIndex": 23
+                },
+                "bends": 3,
+                "stretch": 1
+              },
+              {
+                "relationship": {
+                  "id": "currency-account",
+                  "from": "currency-manager",
+                  "to": "account-manager",
+                  "label": "Email 읽기 (저장 키)",
+                  "collectionIndex": 27,
+                  "artifactIndex": 28
+                },
+                "bends": 4,
+                "stretch": 1.146,
+                "directCorridorBlockers": [
+                  {
+                    "id": "upgrade-manager",
+                    "label": "UpgradeManager",
+                    "box": [
+                      682,
+                      440,
+                      186,
+                      64
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "leadingSpace": {
+            "measured": true,
+            "emptyTopPx": 50,
+            "emptyTopRatio": 0.06,
+            "occupiedTop": 50,
+            "viewBoxTop": 0,
+            "canvasHeight": 832,
+            "typicalNodeHeight": 64,
+            "reviewSuggested": false
+          },
+          "desktopReadability": {
+            "budgetBasis": "recognized-declared-wide",
+            "readerContract": "declared-wide-v1",
+            "availableDiagramWidth": 1346,
+            "actualBudgetPx": 1346,
+            "actualReaderWidth": 1376,
+            "desiredReaderWidth": 1711.875,
+            "viewportCap": 1376,
+            "limit": "viewport-cap",
+            "requestedTargetPx": 7.5,
+            "requestedTargetMet": false,
+            "hardFloorPx": 6,
+            "hardFloorMet": true,
+            "minimumOwner": {
+              "kind": "edge",
+              "id": "currency-calc",
+              "from": "currency-manager",
+              "to": "currency"
+            },
+            "minimumSourceTextPx": 8,
+            "minimumProjectedTextPx": 6.002229654403568,
+            "semanticTextCount": 74
+          },
+          "issues": [
+            {
+              "severity": "info",
+              "code": "composition/label-route-ownership",
+              "label": "ClickPower 읽기",
+              "labelRelationship": {
+                "id": "clicker-power",
+                "from": "clicker",
+                "to": "upgrade-manager",
+                "label": "ClickPower 읽기",
+                "collectionIndex": 2,
+                "artifactIndex": 3
+              },
+              "otherRelationship": {
+                "id": "usecase-spend",
+                "from": "purchase-usecase",
+                "to": "currency-manager",
+                "label": "TrySpend",
+                "collectionIndex": 12,
+                "artifactIndex": 13
+              },
+              "ownClearance": 6,
+              "otherClearance": 5.5,
+              "labelRect": {
+                "x": 473.5,
+                "y": 438,
+                "width": 82,
+                "height": 14
+              },
+              "detail": "Label \"ClickPower 읽기\" is closer to relationship id \"usecase-spend\" (\"purchase-usecase\" -> \"currency-manager\") than to its own route."
+            }
+          ]
+        },
+        "provenance": "current",
+        "deliveryReceiptId": "358169aa-81bd-4df1-af13-f7f6267a4875"
+      }
+    },
+    "browser-check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 1822,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\ccwcs\\Github\\CapybaraClicker\\.claude\\skills\\archify\\bin\\archify.mjs",
+        "browser-check",
+        "C:\\Users\\ccwcs\\Github\\CapybaraClicker\\.archify\\architecture-outgame-map-20261208-094957\\outgame-map.html",
+        "--json",
+        "--require-provenance"
+      ],
+      "execution": "in-process",
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "browser-check",
+        "evidenceKind": "automated-browser",
+        "status": "pass",
+        "visualReview": "not-requested",
+        "provenance": "current",
+        "deliveryReceiptId": "358169aa-81bd-4df1-af13-f7f6267a4875",
+        "artifact": {
+          "path": "C:\\Users\\ccwcs\\Github\\CapybaraClicker\\.archify\\architecture-outgame-map-20261208-094957\\outgame-map.html",
+          "sha256": "de1c70b0f3a287fa8594092e2e44a76e645da6e4f6775be6071b82ec78e168bf",
+          "bytes": 1015824
+        },
+        "state": {
+          "detail": "read",
+          "motion": "still"
+        },
+        "chrome": {
+          "status": "available",
+          "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+        },
+        "diagnostics": [],
+        "containment": {
+          "status": "pass",
+          "policy": "fit-or-reader-declared-readable-vertical-scroll",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "theme": "light",
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scrollWidth": 1440,
+              "scrollHeight": 900,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "ok": true,
+              "readerWidth": 1376,
+              "diagramWidth": 1346,
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 52,
+                "diagramChromePx": 78,
+                "svgPx": 624,
+                "cardsPx": 0,
+                "viewBoxHeight": 832
+              },
+              "viewBoxWidth": 1794,
+              "minimumProjectedNodeTextPx": 6.002229654403568,
+              "minimumProjectedNonEdgeTextPx": 6.302341137123746,
+              "minimumProjectedEdgeTextPx": 6.002229654403568,
+              "minimumProjectedNodeText": "+ · − 계산",
+              "minimumProjectedNodeTextDetail": "edge",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "edge",
+                "id": "currency-calc",
+                "from": "currency-manager",
+                "to": "currency"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "theme": "light",
+              "innerWidth": 1600,
+              "innerHeight": 1000,
+              "scrollWidth": 1600,
+              "scrollHeight": 1000,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "ok": true,
+              "readerWidth": 1536,
+              "diagramWidth": 1506,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 698,
+                "cardsPx": 0,
+                "viewBoxHeight": 832
+              },
+              "viewBoxWidth": 1794,
+              "minimumProjectedNodeTextPx": 6.7157190635451505,
+              "minimumProjectedNonEdgeTextPx": 7.051505016722408,
+              "minimumProjectedEdgeTextPx": 6.7157190635451505,
+              "minimumProjectedNodeText": "+ · − 계산",
+              "minimumProjectedNodeTextDetail": "edge",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "edge",
+                "id": "currency-calc",
+                "from": "currency-manager",
+                "to": "currency"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "theme": "light",
+              "innerWidth": 1920,
+              "innerHeight": 1080,
+              "scrollWidth": 1920,
+              "scrollHeight": 1080,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "ok": true,
+              "readerWidth": 1856,
+              "diagramWidth": 1826,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 847,
+                "cardsPx": 0,
+                "viewBoxHeight": 832
+              },
+              "viewBoxWidth": 1794,
+              "minimumProjectedNodeTextPx": 8,
+              "minimumProjectedNonEdgeTextPx": 8.4,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "+ · − 계산",
+              "minimumProjectedNodeTextDetail": "edge",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "edge",
+                "id": "currency-calc",
+                "from": "currency-manager",
+                "to": "currency"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "theme": "light",
+              "innerWidth": 2048,
+              "innerHeight": 1320,
+              "scrollWidth": 2048,
+              "scrollHeight": 1320,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "ok": true,
+              "readerWidth": 1920,
+              "diagramWidth": 1870,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 68,
+                "diagramChromePx": 94,
+                "svgPx": 867,
+                "cardsPx": 0,
+                "viewBoxHeight": 832
+              },
+              "viewBoxWidth": 1794,
+              "minimumProjectedNodeTextPx": 8,
+              "minimumProjectedNonEdgeTextPx": 8.4,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "+ · − 계산",
+              "minimumProjectedNodeTextDetail": "edge",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "edge",
+                "id": "currency-calc",
+                "from": "currency-manager",
+                "to": "currency"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 44,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            }
+          ]
+        },
+        "themeStates": {
+          "status": "pass",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 1440,
+              "height": 900,
+              "requestedTheme": "dark",
+              "resolvedTheme": "dark",
+              "ok": true
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "requestedTheme": "dark",
+              "resolvedTheme": "dark",
+              "ok": true
+            }
+          ]
+        },
+        "readability": {
+          "status": "pass",
+          "minimumProjectedNodeTextPx": 6,
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "theme": "light",
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scrollWidth": 1440,
+              "scrollHeight": 900,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "ok": true,
+              "readerWidth": 1376,
+              "diagramWidth": 1346,
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 52,
+                "diagramChromePx": 78,
+                "svgPx": 624,
+                "cardsPx": 0,
+                "viewBoxHeight": 832
+              },
+              "viewBoxWidth": 1794,
+              "minimumProjectedNodeTextPx": 6.002229654403568,
+              "minimumProjectedNonEdgeTextPx": 6.302341137123746,
+              "minimumProjectedEdgeTextPx": 6.002229654403568,
+              "minimumProjectedNodeText": "+ · − 계산",
+              "minimumProjectedNodeTextDetail": "edge",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "edge",
+                "id": "currency-calc",
+                "from": "currency-manager",
+                "to": "currency"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "theme": "light",
+              "innerWidth": 1600,
+              "innerHeight": 1000,
+              "scrollWidth": 1600,
+              "scrollHeight": 1000,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "ok": true,
+              "readerWidth": 1536,
+              "diagramWidth": 1506,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 698,
+                "cardsPx": 0,
+                "viewBoxHeight": 832
+              },
+              "viewBoxWidth": 1794,
+              "minimumProjectedNodeTextPx": 6.7157190635451505,
+              "minimumProjectedNonEdgeTextPx": 7.051505016722408,
+              "minimumProjectedEdgeTextPx": 6.7157190635451505,
+              "minimumProjectedNodeText": "+ · − 계산",
+              "minimumProjectedNodeTextDetail": "edge",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "edge",
+                "id": "currency-calc",
+                "from": "currency-manager",
+                "to": "currency"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "theme": "light",
+              "innerWidth": 1920,
+              "innerHeight": 1080,
+              "scrollWidth": 1920,
+              "scrollHeight": 1080,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "ok": true,
+              "readerWidth": 1856,
+              "diagramWidth": 1826,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 847,
+                "cardsPx": 0,
+                "viewBoxHeight": 832
+              },
+              "viewBoxWidth": 1794,
+              "minimumProjectedNodeTextPx": 8,
+              "minimumProjectedNonEdgeTextPx": 8.4,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "+ · − 계산",
+              "minimumProjectedNodeTextDetail": "edge",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "edge",
+                "id": "currency-calc",
+                "from": "currency-manager",
+                "to": "currency"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "theme": "light",
+              "innerWidth": 2048,
+              "innerHeight": 1320,
+              "scrollWidth": 2048,
+              "scrollHeight": 1320,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "ok": true,
+              "readerWidth": 1920,
+              "diagramWidth": 1870,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 68,
+                "diagramChromePx": 94,
+                "svgPx": 867,
+                "cardsPx": 0,
+                "viewBoxHeight": 832
+              },
+              "viewBoxWidth": 1794,
+              "minimumProjectedNodeTextPx": 8,
+              "minimumProjectedNonEdgeTextPx": 8.4,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "+ · − 계산",
+              "minimumProjectedNodeTextDetail": "edge",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "edge",
+                "id": "currency-calc",
+                "from": "currency-manager",
+                "to": "currency"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 44,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            }
+          ]
+        },
+        "viewerChrome": {
+          "status": "pass",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "theme": "light",
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scrollWidth": 1440,
+              "scrollHeight": 900,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "ok": true,
+              "readerWidth": 1376,
+              "diagramWidth": 1346,
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 52,
+                "diagramChromePx": 78,
+                "svgPx": 624,
+                "cardsPx": 0,
+                "viewBoxHeight": 832
+              },
+              "viewBoxWidth": 1794,
+              "minimumProjectedNodeTextPx": 6.002229654403568,
+              "minimumProjectedNonEdgeTextPx": 6.302341137123746,
+              "minimumProjectedEdgeTextPx": 6.002229654403568,
+              "minimumProjectedNodeText": "+ · − 계산",
+              "minimumProjectedNodeTextDetail": "edge",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "edge",
+                "id": "currency-calc",
+                "from": "currency-manager",
+                "to": "currency"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "theme": "light",
+              "innerWidth": 1600,
+              "innerHeight": 1000,
+              "scrollWidth": 1600,
+              "scrollHeight": 1000,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "ok": true,
+              "readerWidth": 1536,
+              "diagramWidth": 1506,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 698,
+                "cardsPx": 0,
+                "viewBoxHeight": 832
+              },
+              "viewBoxWidth": 1794,
+              "minimumProjectedNodeTextPx": 6.7157190635451505,
+              "minimumProjectedNonEdgeTextPx": 7.051505016722408,
+              "minimumProjectedEdgeTextPx": 6.7157190635451505,
+              "minimumProjectedNodeText": "+ · − 계산",
+              "minimumProjectedNodeTextDetail": "edge",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "edge",
+                "id": "currency-calc",
+                "from": "currency-manager",
+                "to": "currency"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "theme": "light",
+              "innerWidth": 1920,
+              "innerHeight": 1080,
+              "scrollWidth": 1920,
+              "scrollHeight": 1080,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "ok": true,
+              "readerWidth": 1856,
+              "diagramWidth": 1826,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 847,
+                "cardsPx": 0,
+                "viewBoxHeight": 832
+              },
+              "viewBoxWidth": 1794,
+              "minimumProjectedNodeTextPx": 8,
+              "minimumProjectedNonEdgeTextPx": 8.4,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "+ · − 계산",
+              "minimumProjectedNodeTextDetail": "edge",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "edge",
+                "id": "currency-calc",
+                "from": "currency-manager",
+                "to": "currency"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "theme": "light",
+              "innerWidth": 2048,
+              "innerHeight": 1320,
+              "scrollWidth": 2048,
+              "scrollHeight": 1320,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "ok": true,
+              "readerWidth": 1920,
+              "diagramWidth": 1870,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 68,
+                "diagramChromePx": 94,
+                "svgPx": 867,
+                "cardsPx": 0,
+                "viewBoxHeight": 832
+              },
+              "viewBoxWidth": 1794,
+              "minimumProjectedNodeTextPx": 8,
+              "minimumProjectedNonEdgeTextPx": 8.4,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "+ · − 계산",
+              "minimumProjectedNodeTextDetail": "edge",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "edge",
+                "id": "currency-calc",
+                "from": "currency-manager",
+                "to": "currency"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 44,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            }
+          ]
+        },
+        "captures": {
+          "status": "not-requested",
+          "screenshots": [],
+          "contactSheet": null
+        },
+        "sidecars": {
+          "receipt": "outgame-map.browser-check.json",
+          "files": []
+        }
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "diagnostics": [],
+  "evidence": {
+    "receipt": "C:\\Users\\ccwcs\\Github\\CapybaraClicker\\.archify\\architecture-outgame-map-20261208-094957\\outgame-map.finalize.json",
+    "summaryReceipt": "C:\\Users\\ccwcs\\Github\\CapybaraClicker\\.archify\\architecture-outgame-map-20261208-094957\\outgame-map.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\ccwcs\\Github\\CapybaraClicker\\.archify\\architecture-outgame-map-20261208-094957\\outgame-map.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "b94c69edb3df02e03506bd5d309f8cef1e98155a",
+    "count": 27
+  },
+  "finishedAt": "2026-12-08T00:51:31.732Z",
+  "durationMs": 4080,
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.5",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.5",
+    "severity": "normal",
+    "summary": "Fixes the macOS Chrome disk leak in visual-check, speeds up Architecture routing ~28%, adds Thai locale, and ships Light-DOM Explainer and layout updates.",
+    "checkedAt": "2026-12-07T06:15:44.077Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.3.4 → 3.3.5. A previous check at 2026-12-07T06:15:44.077Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.5. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:9bd02384334090925b39bd08475b08853969c123bd8d120e85eefcc11c903277"
+  }
+}

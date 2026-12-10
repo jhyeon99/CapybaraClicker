@@ -1,0 +1,767 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "아웃게임 구조 (재화 · 업그레이드 · 계정)",
+    "output": ".archify/architecture-outgame-map-20261208-094957/outgame-map.html",
+    "locale": "ko",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/jhyeon99/CapybaraClicker.git",
+      "revision": "b94c69edb3df02e03506bd5d309f8cef1e98155a",
+      "link_mode": "local-only"
+    },
+    "legend": {
+      "entries": {
+        "external": {
+          "label": "인게임"
+        },
+        "frontend": {
+          "label": "UI (화면)"
+        },
+        "backend": {
+          "label": "2.UseCase · 3.Manager"
+        },
+        "cloud": {
+          "label": "4.Domain (규칙 · 약속)"
+        },
+        "database": {
+          "label": "5.Repository (저장)"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "grid",
+    "cols": 8,
+    "cellW": 186,
+    "gapX": 28,
+    "gapY": 56
+  },
+  "components": [
+    {
+      "id": "clicker",
+      "type": "external",
+      "label": "Clicker",
+      "sublabel": "누른 자리의 Capybara를 Hit",
+      "row": 0,
+      "col": 1,
+      "sources": [
+        {
+          "path": "Assets/01_Script/Ingame/Click/Clicker.cs",
+          "line": 26,
+          "end_line": 43
+        }
+      ],
+      "size": [
+        186,
+        64
+      ]
+    },
+    {
+      "id": "capybara",
+      "type": "external",
+      "label": "Capybara",
+      "sublabel": "맞으면 골드를 더함",
+      "row": 0,
+      "col": 2,
+      "sources": [
+        {
+          "path": "Assets/01_Script/Ingame/Capybara/Capybara.cs",
+          "line": 17,
+          "end_line": 34
+        }
+      ],
+      "size": [
+        186,
+        64
+      ]
+    },
+    {
+      "id": "auto-clicker",
+      "type": "external",
+      "label": "AutoClicker",
+      "sublabel": "오리가 간격마다 Hit",
+      "row": 0,
+      "col": 3,
+      "sources": [
+        {
+          "path": "Assets/01_Script/Ingame/Click/AutoClicker.cs",
+          "line": 29,
+          "end_line": 47
+        }
+      ],
+      "size": [
+        186,
+        64
+      ]
+    },
+    {
+      "id": "ui-currency",
+      "type": "frontend",
+      "label": "UI_Currency",
+      "sublabel": "골드 · 젬 칸 표시",
+      "tag": "UI",
+      "row": 1,
+      "col": 0,
+      "sources": [
+        {
+          "path": "Assets/01_Script/UI/Currency/UI_Currency.cs",
+          "line": 22,
+          "end_line": 51
+        }
+      ],
+      "size": [
+        186,
+        64
+      ]
+    },
+    {
+      "id": "currency-manager",
+      "type": "backend",
+      "label": "CurrencyManager",
+      "sublabel": "잔액 · Add · TrySpend",
+      "tag": "3.Manager",
+      "row": 3,
+      "col": 0,
+      "explanation": "재화 종류별 잔액을 Currency 배열로 들고, 바뀔 때마다 저장소에 저장하고 OnCurrencyChanged로 알린다. OnAwake에서 AccountManager의 로그인 여부와 Email을 읽어, 그 이메일로 PlayerPrefsCurrencyRepository를 만든다. 로그인하지 않았으면 LoginScene을 연다.",
+      "sources": [
+        {
+          "path": "Assets/01_Script/Outgame/Currency/3.Manager/CurrencyManager.cs",
+          "line": 18,
+          "end_line": 37
+        },
+        {
+          "path": "Assets/01_Script/Outgame/Currency/3.Manager/CurrencyManager.cs",
+          "line": 55,
+          "end_line": 99
+        }
+      ],
+      "size": [
+        186,
+        64
+      ]
+    },
+    {
+      "id": "currency",
+      "type": "cloud",
+      "label": "Currency",
+      "sublabel": "값 객체 · 같은 종류끼리 계산",
+      "tag": "4.Domain",
+      "row": 4,
+      "col": 0,
+      "sources": [
+        {
+          "path": "Assets/01_Script/Outgame/Currency/4.Domain/Currency.cs",
+          "line": 1,
+          "end_line": 56
+        }
+      ],
+      "size": [
+        186,
+        64
+      ]
+    },
+    {
+      "id": "i-currency-repo",
+      "type": "cloud",
+      "label": "ICurrencyRepository",
+      "sublabel": "저장소 약속 · Load · Save",
+      "tag": "4.Domain",
+      "row": 4,
+      "col": 1,
+      "sources": [
+        {
+          "path": "Assets/01_Script/Outgame/Currency/4.Domain/ICurrencyRepository.cs",
+          "line": 1,
+          "end_line": 9
+        }
+      ],
+      "size": [
+        186,
+        64
+      ]
+    },
+    {
+      "id": "pp-currency-repo",
+      "type": "database",
+      "label": "PlayerPrefsCurrencyRepository",
+      "sublabel": "키 {이메일}_Currency_종류",
+      "tag": "5.Repository",
+      "row": 5,
+      "col": 1,
+      "sources": [
+        {
+          "path": "Assets/01_Script/Outgame/Currency/5.Repository/PlayerPrefsCurrencyRepository.cs",
+          "line": 1,
+          "end_line": 67
+        }
+      ],
+      "size": [
+        186,
+        64
+      ]
+    },
+    {
+      "id": "ui-upgrade-item",
+      "type": "frontend",
+      "label": "UI_UpgradeItem",
+      "sublabel": "패널 한 줄 · 구매 버튼",
+      "tag": "UI",
+      "row": 1,
+      "col": 4,
+      "sources": [
+        {
+          "path": "Assets/01_Script/UI/Upgrade/UI_UpgradeItem.cs",
+          "line": 31,
+          "end_line": 110
+        }
+      ],
+      "size": [
+        186,
+        64
+      ]
+    },
+    {
+      "id": "purchase-usecase",
+      "type": "backend",
+      "label": "PurchaseUpgradeUseCase",
+      "sublabel": "CanExecute · Execute",
+      "tag": "2.UseCase",
+      "row": 2,
+      "col": 4,
+      "explanation": "구매 한 번을 맡는다. 최대 레벨과 잔액을 확인한 뒤 CurrencyManager.TrySpend로 비용을 빼고 UpgradeManager.TryLevelUp으로 레벨을 올린다. 두 매니저를 엮는 일은 이 유스케이스만 한다.",
+      "sources": [
+        {
+          "path": "Assets/01_Script/Outgame/Upgrade/2.UseCase/PurchaseUpgradeUseCase.cs",
+          "line": 1,
+          "end_line": 36
+        }
+      ],
+      "size": [
+        186,
+        64
+      ]
+    },
+    {
+      "id": "upgrade-manager",
+      "type": "backend",
+      "label": "UpgradeManager",
+      "sublabel": "레벨 · ClickPower · AutoPower",
+      "tag": "3.Manager",
+      "row": 3,
+      "col": 3,
+      "explanation": "테이블의 줄마다 Upgrade를 만들어 들고, TryLevelUp으로만 레벨을 올린다. ClickPower와 AutoPower는 읽을 때마다 계산한다. 밖에는 IReadOnlyUpgrade로만 내보낸다. OnAwake에서 AccountManager의 Email로 PlayerPrefsUpgradeRepository를 만든다.",
+      "sources": [
+        {
+          "path": "Assets/01_Script/Outgame/Upgrade/3.Manager/UpgradeManager.cs",
+          "line": 19,
+          "end_line": 52
+        },
+        {
+          "path": "Assets/01_Script/Outgame/Upgrade/3.Manager/UpgradeManager.cs",
+          "line": 60,
+          "end_line": 75
+        }
+      ],
+      "size": [
+        186,
+        64
+      ]
+    },
+    {
+      "id": "spec-table",
+      "type": "cloud",
+      "label": "UpgradeSpecTableSO",
+      "sublabel": "기획 값 테이블",
+      "tag": "4.Domain",
+      "row": 4,
+      "col": 2,
+      "sources": [
+        {
+          "path": "Assets/01_Script/Outgame/Upgrade/4.Domain/UpgradeSpecTableSO.cs",
+          "line": 1,
+          "end_line": 11
+        }
+      ],
+      "size": [
+        186,
+        64
+      ]
+    },
+    {
+      "id": "upgrade",
+      "type": "cloud",
+      "label": "Upgrade",
+      "sublabel": "엔티티 · IReadOnlyUpgrade 구현",
+      "tag": "4.Domain",
+      "row": 4,
+      "col": 3,
+      "sources": [
+        {
+          "path": "Assets/01_Script/Outgame/Upgrade/4.Domain/Upgrade.cs",
+          "line": 1,
+          "end_line": 50
+        }
+      ],
+      "size": [
+        186,
+        64
+      ]
+    },
+    {
+      "id": "i-upgrade-repo",
+      "type": "cloud",
+      "label": "IUpgradeRepository",
+      "sublabel": "저장소 약속 · LoadLevel · SaveLevel",
+      "tag": "4.Domain",
+      "row": 4,
+      "col": 4,
+      "sources": [
+        {
+          "path": "Assets/01_Script/Outgame/Upgrade/4.Domain/IUpgradeRepository.cs",
+          "line": 1,
+          "end_line": 9
+        }
+      ],
+      "size": [
+        186,
+        64
+      ]
+    },
+    {
+      "id": "pp-upgrade-repo",
+      "type": "database",
+      "label": "PlayerPrefsUpgradeRepository",
+      "sublabel": "키 {이메일}_Upgrade_종류",
+      "tag": "5.Repository",
+      "row": 5,
+      "col": 4,
+      "sources": [
+        {
+          "path": "Assets/01_Script/Outgame/Upgrade/5.Repository/PlayerPrefsUpgradeRepository.cs",
+          "line": 1,
+          "end_line": 56
+        }
+      ],
+      "size": [
+        186,
+        64
+      ]
+    },
+    {
+      "id": "ui-login",
+      "type": "frontend",
+      "label": "UI_Login",
+      "sublabel": "이메일 · 비밀번호 칸 · 로그인 버튼",
+      "tag": "UI",
+      "row": 1,
+      "col": 5,
+      "explanation": "글자를 칠 때마다 명세에 바로 물어 안내문을 고르고(outgame.md의 예외), 버튼은 LoginOrRegisterUseCase.CanExecute로 켜고 끈다. 성공하면 AccountManager의 Email을 보여 주고 게임 씬을 연다.",
+      "sources": [
+        {
+          "path": "Assets/01_Script/UI/Login/UI_Login.cs",
+          "line": 90,
+          "end_line": 112
+        },
+        {
+          "path": "Assets/01_Script/UI/Login/UI_Login.cs",
+          "line": 114,
+          "end_line": 145
+        }
+      ],
+      "size": [
+        186,
+        64
+      ]
+    },
+    {
+      "id": "login-usecase",
+      "type": "backend",
+      "label": "LoginOrRegisterUseCase",
+      "sublabel": "처음이면 가입, 있으면 로그인",
+      "tag": "2.UseCase",
+      "row": 2,
+      "col": 5,
+      "explanation": "CanExecute는 두 명세에 묻는다. Execute는 Account를 만들고 먼저 Register를 해 보고, 이미 가입된 이메일(EmailAlreadyExists)이면 같은 Account로 Login한다.",
+      "sources": [
+        {
+          "path": "Assets/01_Script/Outgame/Account/2.UseCase/LoginOrRegisterUseCase.cs",
+          "line": 1,
+          "end_line": 30
+        }
+      ],
+      "size": [
+        186,
+        64
+      ]
+    },
+    {
+      "id": "account-manager",
+      "type": "backend",
+      "label": "AccountManager",
+      "sublabel": "로그인한 Email · DontDestroyOnLoad",
+      "tag": "3.Manager",
+      "row": 3,
+      "col": 6,
+      "explanation": "가입 · 로그인 · 로그아웃을 IAuthService에 맡기고, 성공하면 계정의 Email을 들고 있다. LoginScene 루트에서 DontDestroyOnLoad로 게임 씬까지 남는다. 인증 서비스는 OnAwake 한 줄에서 LocalAuthService로 만든다.",
+      "sources": [
+        {
+          "path": "Assets/01_Script/Outgame/Account/3.Manager/AccountManager.cs",
+          "line": 1,
+          "end_line": 59
+        }
+      ],
+      "size": [
+        186,
+        64
+      ]
+    },
+    {
+      "id": "specs",
+      "type": "cloud",
+      "label": "Specification ×2",
+      "sublabel": "Email · Password 명세",
+      "tag": "4.Domain",
+      "row": 4,
+      "col": 5,
+      "explanation": "EmailSpecification은 「이름@도메인.끝」 꼴인지, PasswordSpecification은 8~30자에 영문과 숫자가 있는지 답한다. 둘 다 Core의 ISpecification<string>을 구현하고 틀렸을 때 보여 줄 ErrorMessage를 가진다.",
+      "sources": [
+        {
+          "path": "Assets/01_Script/Outgame/Account/4.Domain/EmailSpecification.cs",
+          "line": 1,
+          "end_line": 23
+        },
+        {
+          "path": "Assets/01_Script/Outgame/Account/4.Domain/PasswordSpecification.cs",
+          "line": 1,
+          "end_line": 41
+        }
+      ],
+      "size": [
+        186,
+        64
+      ]
+    },
+    {
+      "id": "account",
+      "type": "cloud",
+      "label": "Account",
+      "sublabel": "만들 때 명세로 검사",
+      "tag": "4.Domain",
+      "row": 4,
+      "col": 6,
+      "sources": [
+        {
+          "path": "Assets/01_Script/Outgame/Account/4.Domain/Account.cs",
+          "line": 1,
+          "end_line": 39
+        }
+      ],
+      "size": [
+        186,
+        64
+      ]
+    },
+    {
+      "id": "i-auth-service",
+      "type": "cloud",
+      "label": "IAuthService",
+      "sublabel": "인증 약속 · AuthResult 반환",
+      "tag": "4.Domain",
+      "row": 4,
+      "col": 7,
+      "sources": [
+        {
+          "path": "Assets/01_Script/Outgame/Auth/4.Domain/IAuthService.cs",
+          "line": 1,
+          "end_line": 12
+        },
+        {
+          "path": "Assets/01_Script/Outgame/Auth/4.Domain/AuthResult.cs",
+          "line": 1,
+          "end_line": 43
+        }
+      ],
+      "size": [
+        186,
+        64
+      ]
+    },
+    {
+      "id": "local-auth",
+      "type": "database",
+      "label": "LocalAuthService",
+      "sublabel": "키 Auth_{이메일} · 비밀번호 해시",
+      "tag": "5.Repository",
+      "row": 5,
+      "col": 7,
+      "sources": [
+        {
+          "path": "Assets/01_Script/Outgame/Auth/5.Repository/LocalAuthService.cs",
+          "line": 1,
+          "end_line": 80
+        }
+      ],
+      "size": [
+        186,
+        64
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "인게임",
+      "wraps": [
+        "clicker",
+        "capybara",
+        "auto-clicker"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "재화 (Outgame/Currency)",
+      "wraps": [
+        "ui-currency",
+        "currency-manager",
+        "currency",
+        "i-currency-repo",
+        "pp-currency-repo"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "업그레이드 (Outgame/Upgrade)",
+      "wraps": [
+        "ui-upgrade-item",
+        "purchase-usecase",
+        "upgrade-manager",
+        "spec-table",
+        "upgrade",
+        "i-upgrade-repo",
+        "pp-upgrade-repo"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "계정 (Outgame/Account · Auth)",
+      "wraps": [
+        "ui-login",
+        "login-usecase",
+        "account-manager",
+        "specs",
+        "account",
+        "i-auth-service",
+        "local-auth"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "clicker-hit",
+      "from": "clicker",
+      "to": "capybara"
+    },
+    {
+      "id": "auto-hit",
+      "from": "auto-clicker",
+      "to": "capybara"
+    },
+    {
+      "id": "clicker-power",
+      "from": "clicker",
+      "to": "upgrade-manager",
+      "label": "ClickPower 읽기"
+    },
+    {
+      "id": "auto-power",
+      "from": "auto-clicker",
+      "to": "upgrade-manager",
+      "label": "AutoPower 읽기"
+    },
+    {
+      "id": "capybara-add",
+      "from": "capybara",
+      "to": "currency-manager",
+      "label": "Add(골드)"
+    },
+    {
+      "id": "ui-currency-sub",
+      "from": "ui-currency",
+      "to": "currency-manager",
+      "label": "OnCurrencyChanged 구독",
+      "variant": "dashed"
+    },
+    {
+      "id": "currency-calc",
+      "from": "currency-manager",
+      "to": "currency",
+      "label": "+ · − 계산"
+    },
+    {
+      "id": "currency-repo-use",
+      "from": "currency-manager",
+      "to": "i-currency-repo",
+      "label": "Load · Save"
+    },
+    {
+      "id": "currency-repo-impl",
+      "from": "pp-currency-repo",
+      "to": "i-currency-repo",
+      "label": "구현",
+      "variant": "security"
+    },
+    {
+      "id": "item-execute",
+      "from": "ui-upgrade-item",
+      "to": "purchase-usecase",
+      "label": "CanExecute · Execute"
+    },
+    {
+      "id": "item-upgrade-sub",
+      "from": "ui-upgrade-item",
+      "to": "upgrade-manager",
+      "label": "OnUpgradeChanged 구독",
+      "variant": "dashed"
+    },
+    {
+      "id": "item-currency-sub",
+      "from": "ui-upgrade-item",
+      "to": "currency-manager",
+      "label": "OnCurrencyChanged 구독",
+      "variant": "dashed"
+    },
+    {
+      "id": "usecase-spend",
+      "from": "purchase-usecase",
+      "to": "currency-manager",
+      "label": "TrySpend"
+    },
+    {
+      "id": "usecase-levelup",
+      "from": "purchase-usecase",
+      "to": "upgrade-manager",
+      "label": "TryLevelUp"
+    },
+    {
+      "id": "upgrade-spec",
+      "from": "upgrade-manager",
+      "to": "spec-table",
+      "label": "기획 값 읽기"
+    },
+    {
+      "id": "upgrade-levelup",
+      "from": "upgrade-manager",
+      "to": "upgrade",
+      "label": "TryLevelUp"
+    },
+    {
+      "id": "upgrade-repo-use",
+      "from": "upgrade-manager",
+      "to": "i-upgrade-repo",
+      "label": "LoadLevel · SaveLevel"
+    },
+    {
+      "id": "upgrade-repo-impl",
+      "from": "pp-upgrade-repo",
+      "to": "i-upgrade-repo",
+      "label": "구현",
+      "variant": "security"
+    },
+    {
+      "id": "login-execute",
+      "from": "ui-login",
+      "to": "login-usecase",
+      "label": "CanExecute · Execute"
+    },
+    {
+      "id": "login-spec-hint",
+      "from": "ui-login",
+      "to": "specs",
+      "label": "안내문 묻기"
+    },
+    {
+      "id": "login-email",
+      "from": "ui-login",
+      "to": "account-manager",
+      "label": "Email 읽기"
+    },
+    {
+      "id": "usecase-spec",
+      "from": "login-usecase",
+      "to": "specs",
+      "label": "IsSatisfiedBy"
+    },
+    {
+      "id": "usecase-account",
+      "from": "login-usecase",
+      "to": "account",
+      "label": "new Account"
+    },
+    {
+      "id": "usecase-auth",
+      "from": "login-usecase",
+      "to": "account-manager",
+      "label": "Register · Login"
+    },
+    {
+      "id": "account-spec",
+      "from": "account",
+      "to": "specs"
+    },
+    {
+      "id": "manager-auth",
+      "from": "account-manager",
+      "to": "i-auth-service",
+      "label": "Register · Login · Logout"
+    },
+    {
+      "id": "auth-impl",
+      "from": "local-auth",
+      "to": "i-auth-service",
+      "label": "구현",
+      "variant": "security"
+    },
+    {
+      "id": "currency-account",
+      "from": "currency-manager",
+      "to": "account-manager",
+      "label": "Email 읽기 (저장 키)"
+    },
+    {
+      "id": "upgrade-account",
+      "from": "upgrade-manager",
+      "to": "account-manager",
+      "label": "Email 읽기 (저장 키)"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "선 읽는 법",
+      "items": [
+        "실선: 메서드 호출 · 값 읽기",
+        "점선: 이벤트 구독 (바뀌면 알림)",
+        "구현 선: 5.Repository가 4.Domain의 약속을 구현 (아래에서 위로)"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "세 기능이 같은 다섯 줄",
+      "items": [
+        "UI → UseCase → Manager → Domain 순으로 아래만 부름",
+        "저장 구현은 맨 아래 줄에서 위의 약속을 구현",
+        "UseCase가 없는 재화는 UI가 Manager를 바로 구독"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "계정이 다른 기능과 닿는 곳",
+      "items": [
+        "CurrencyManager · UpgradeManager가 OnAwake에서 AccountManager.Email을 읽어 저장 키를 계정별로 나눔",
+        "로그인 전이면 LoginScene으로 돌려보냄"
+      ]
+    }
+  ]
+}

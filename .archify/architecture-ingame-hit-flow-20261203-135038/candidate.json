@@ -1,0 +1,497 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "카피바라 타격 흐름: 입력 → Capybara.Hit() → 골드와 연출",
+    "output": ".archify/architecture-ingame-hit-flow-20261203-135038/ingame-hit-flow.html",
+    "locale": "ko",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/jhyeon99/CapybaraClicker.git",
+      "revision": "7a3d25743fcd8fc17cc579c506a594c3264dd175",
+      "link_mode": "web"
+    },
+    "legend": {
+      "entries": {
+        "external": {
+          "label": "입력 주체"
+        },
+        "frontend": {
+          "label": "UI"
+        },
+        "backend": {
+          "label": "게임 로직"
+        },
+        "messagebus": {
+          "label": "피드백 목록"
+        },
+        "cloud": {
+          "label": "연출 피드백 (IFeedback)"
+        }
+      }
+    }
+  },
+  "components": [
+    {
+      "id": "player",
+      "type": "external",
+      "label": "플레이어",
+      "sublabel": "화면 누름 (Pointer.current)",
+      "icon": "person",
+      "pos": [
+        40,
+        40
+      ],
+      "size": [
+        150,
+        60
+      ]
+    },
+    {
+      "id": "clicker",
+      "type": "backend",
+      "label": "Clicker",
+      "sublabel": "손 클릭 · ClickPower",
+      "tag": "ClickType.Manul",
+      "explanation": "Update에서 Pointer.current의 press.wasPressedThisFrame을 확인하고, 누른 화면 좌표를 월드 좌표로 바꿔 Physics2D.OverlapPoint로 Collider2D를 찾는다. Capybara가 붙어 있으면 GameManager.Instance.ClickPower를 읽어 Hit을 호출한다.",
+      "sources": [
+        {
+          "path": "Assets/01_Script/Ingame/Click/Clicker.cs",
+          "line": 13,
+          "end_line": 43,
+          "label": "누름 감지와 Hit 호출"
+        }
+      ],
+      "pos": [
+        240,
+        38
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "auto",
+      "type": "backend",
+      "label": "AutoClicker (오리)",
+      "sublabel": "_interval마다 자동 공격 · AutoPower",
+      "tag": "ClickType.Auto",
+      "explanation": "Awake에서 FindAnyObjectByType으로 Capybara를 찾아 두고, Update마다 시간을 쌓아 _interval(기본 1초)이 차면 GameManager.Instance.AutoPower를 읽어 카피바라 위치에 Hit을 호출한다.",
+      "sources": [
+        {
+          "path": "Assets/01_Script/Ingame/Click/AutoClicker.cs",
+          "line": 17,
+          "end_line": 47,
+          "label": "간격 누적과 Hit 호출"
+        }
+      ],
+      "pos": [
+        240,
+        180
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "capybara",
+      "type": "backend",
+      "label": "Capybara.Hit()",
+      "sublabel": "damage ≤ 0이면 무시",
+      "emphasis": true,
+      "explanation": "Hit(damage, hitPosition, clickType)은 데미지가 0 이하면 끝낸다. 그렇지 않으면 먼저 GameManager.AddGold(damage)로 골드를 올리고, ClickInfo를 만들어 Awake에서 모아 둔 모든 IFeedback의 Play를 차례로 호출한다.",
+      "sources": [
+        {
+          "path": "Assets/01_Script/Ingame/Capybara/Capybara.cs",
+          "line": 17,
+          "end_line": 34,
+          "label": "Hit: 골드와 피드백 분기"
+        }
+      ],
+      "pos": [
+        600,
+        106
+      ],
+      "size": [
+        200,
+        72
+      ]
+    },
+    {
+      "id": "gm",
+      "type": "backend",
+      "label": "GameManager",
+      "sublabel": "싱글톤 · _gold 보관",
+      "tag": "event OnGoldChanged",
+      "explanation": "SingletonBehaviour<GameManager>. ClickPower·AutoPower를 내보내고, AddGold(amount)에서 _gold를 더한 뒤 OnGoldChanged 이벤트를 Invoke한다.",
+      "sources": [
+        {
+          "path": "Assets/01_Script/Ingame/Game/GameManager.cs",
+          "line": 12,
+          "end_line": 32,
+          "label": "AddGold와 OnGoldChanged"
+        }
+      ],
+      "pos": [
+        270,
+        350
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "ui",
+      "type": "frontend",
+      "label": "UI_Currency",
+      "sublabel": "상단 골드 텍스트",
+      "explanation": "Start에서 GameManager.Instance.OnGoldChanged += Refresh로 구독하고 OnDestroy에서 해제한다. Refresh는 GameManager.Instance.Gold를 읽어 ToFormattedString()으로 TMP 텍스트에 넣는다.",
+      "sources": [
+        {
+          "path": "Assets/01_Script/UI/Currency/UI_Currency.cs",
+          "line": 21,
+          "end_line": 46,
+          "label": "구독·해제·Refresh"
+        }
+      ],
+      "pos": [
+        270,
+        550
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "feedbacks",
+      "type": "messagebus",
+      "label": "피드백 목록 _feedbacks",
+      "sublabel": "IFeedback[] · 자식에서 수집",
+      "explanation": "FeedbackContainer라는 클래스는 코드에 없다. 이 역할은 Capybara가 직접 한다: Awake에서 GetComponentsInChildren<IFeedback>()으로 모은 배열을 Hit 때 foreach로 돌며 Play(ClickInfo)를 호출한다. 피드백 컴포넌트는 씬의 Capybara 인스턴스에 붙어 있다.",
+      "sources": [
+        {
+          "path": "Assets/01_Script/Ingame/Capybara/Capybara.cs",
+          "line": 11,
+          "end_line": 15,
+          "label": "Awake: IFeedback 수집"
+        },
+        {
+          "path": "Assets/01_Script/Ingame/Feedback/IFeedback.cs",
+          "line": 1,
+          "end_line": 4,
+          "label": "IFeedback.Play"
+        }
+      ],
+      "pos": [
+        600,
+        340
+      ],
+      "size": [
+        200,
+        150
+      ]
+    },
+    {
+      "id": "shake",
+      "type": "cloud",
+      "label": "CameraShakeFeedback",
+      "sublabel": "카메라 흔들기 · 손 클릭만",
+      "sources": [
+        {
+          "path": "Assets/01_Script/Ingame/Feedback/CameraShakeFeedback.cs",
+          "line": 37,
+          "end_line": 49
+        }
+      ],
+      "pos": [
+        900,
+        220
+      ],
+      "size": [
+        210,
+        56
+      ]
+    },
+    {
+      "id": "dmgfb",
+      "type": "cloud",
+      "label": "DamageFloaterFeedback",
+      "sublabel": "데미지 숫자 · 랜덤 오프셋",
+      "sources": [
+        {
+          "path": "Assets/01_Script/Ingame/Feedback/DamageFloaterFeedback.cs",
+          "line": 28,
+          "end_line": 46
+        }
+      ],
+      "pos": [
+        900,
+        600
+      ],
+      "size": [
+        210,
+        56
+      ]
+    },
+    {
+      "id": "floater",
+      "type": "cloud",
+      "label": "DamageFloater",
+      "sublabel": "튀어나오고 떠오른 뒤 Despawn",
+      "explanation": "LeanPool에서 꺼내진 뒤 Show(ClickInfo)로 \"+데미지\"를 적는다. 손 클릭은 흰색·큰 크기, 오리 공격은 하늘색·작은 크기다. DOTween Sequence가 끝나면 LeanPool.Despawn으로 풀에 돌아간다.",
+      "sources": [
+        {
+          "path": "Assets/01_Script/Ingame/DamageFloater/DamageFloater.cs",
+          "line": 52,
+          "end_line": 96
+        }
+      ],
+      "pos": [
+        900,
+        710
+      ],
+      "size": [
+        210,
+        56
+      ]
+    },
+    {
+      "id": "hiteffect",
+      "type": "cloud",
+      "label": "HitEffectFeedback",
+      "sublabel": "반짝이 · LeanPool 재사용",
+      "sources": [
+        {
+          "path": "Assets/01_Script/Ingame/Feedback/HitEffectFeedback.cs",
+          "line": 36,
+          "end_line": 62
+        }
+      ],
+      "pos": [
+        900,
+        296
+      ],
+      "size": [
+        210,
+        56
+      ]
+    },
+    {
+      "id": "flash",
+      "type": "cloud",
+      "label": "FlashFeedback",
+      "sublabel": "빨간색 번쩍임",
+      "sources": [
+        {
+          "path": "Assets/01_Script/Ingame/Feedback/FlashFeedback.cs",
+          "line": 18,
+          "end_line": 24
+        }
+      ],
+      "pos": [
+        900,
+        372
+      ],
+      "size": [
+        210,
+        56
+      ]
+    },
+    {
+      "id": "scale",
+      "type": "cloud",
+      "label": "ScaleFeedback",
+      "sublabel": "움찔 (DOPunchScale)",
+      "sources": [
+        {
+          "path": "Assets/01_Script/Ingame/Feedback/ScaleFeedback.cs",
+          "line": 12,
+          "end_line": 18
+        }
+      ],
+      "pos": [
+        900,
+        448
+      ],
+      "size": [
+        210,
+        56
+      ]
+    },
+    {
+      "id": "sound",
+      "type": "cloud",
+      "label": "SoundFeedback",
+      "sublabel": "효과음 · 랜덤 피치",
+      "sources": [
+        {
+          "path": "Assets/01_Script/Ingame/Feedback/SoundFeedback.cs",
+          "line": 14,
+          "end_line": 18
+        }
+      ],
+      "pos": [
+        900,
+        524
+      ],
+      "size": [
+        210,
+        56
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "입력",
+      "wraps": [
+        "clicker",
+        "auto"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "골드",
+      "wraps": [
+        "gm",
+        "ui"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "연출",
+      "wraps": [
+        "feedbacks",
+        "shake",
+        "dmgfb",
+        "floater",
+        "hiteffect",
+        "flash",
+        "scale",
+        "sound"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "press",
+      "from": "player",
+      "to": "clicker",
+      "label": "누름"
+    },
+    {
+      "id": "manual-hit",
+      "from": "clicker",
+      "to": "capybara",
+      "label": "호출 Hit(ClickPower)",
+      "variant": "emphasis"
+    },
+    {
+      "id": "auto-hit",
+      "from": "auto",
+      "to": "capybara",
+      "label": "호출 Hit(AutoPower)",
+      "variant": "emphasis"
+    },
+    {
+      "id": "add-gold",
+      "from": "capybara",
+      "to": "gm",
+      "label": "① 호출 AddGold()"
+    },
+    {
+      "id": "gold-event",
+      "from": "gm",
+      "to": "ui",
+      "label": "이벤트 OnGoldChanged",
+      "variant": "dashed"
+    },
+    {
+      "id": "read-gold",
+      "from": "ui",
+      "to": "gm",
+      "label": "호출 Gold 읽기"
+    },
+    {
+      "id": "play-all",
+      "from": "capybara",
+      "to": "feedbacks",
+      "label": "② 호출 Play(ClickInfo)"
+    },
+    {
+      "id": "to-shake",
+      "from": "feedbacks",
+      "to": "shake",
+      "label": "Play"
+    },
+    {
+      "id": "to-dmg",
+      "from": "feedbacks",
+      "to": "dmgfb",
+      "label": "Play"
+    },
+    {
+      "id": "to-hit",
+      "from": "feedbacks",
+      "to": "hiteffect",
+      "label": "Play"
+    },
+    {
+      "id": "to-flash",
+      "from": "feedbacks",
+      "to": "flash",
+      "label": "Play"
+    },
+    {
+      "id": "to-scale",
+      "from": "feedbacks",
+      "to": "scale",
+      "label": "Play"
+    },
+    {
+      "id": "to-sound",
+      "from": "feedbacks",
+      "to": "sound",
+      "label": "Play"
+    },
+    {
+      "id": "spawn-floater",
+      "from": "dmgfb",
+      "to": "floater",
+      "label": "호출 Spawn·Show()"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "slate",
+      "title": "선 읽는 법",
+      "items": [
+        "실선 = 메서드 직접 호출 (굵은 실선은 Hit 진입)",
+        "점선 = C# event 발행 → 구독자 메서드 실행",
+        "①② = Hit() 안에서 실행되는 순서"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "이벤트 구독",
+      "items": [
+        "UI_Currency.Start: OnGoldChanged += Refresh",
+        "UI_Currency.OnDestroy: OnGoldChanged -= Refresh",
+        "AddGold가 Invoke하면 Refresh가 Gold를 읽어 표시"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "코드와 요청의 차이",
+      "items": [
+        "FeedbackContainer 클래스는 없음: Capybara._feedbacks가 그 역할",
+        "피드백은 조건 없이 모두 Play. CameraShake만 Manul이 아니면 스스로 건너뜀",
+        "DamageFloater·HitEffect는 LeanPool로 꺼내고 돌려보냄"
+      ]
+    }
+  ]
+}

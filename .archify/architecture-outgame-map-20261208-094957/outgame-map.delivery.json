@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "12f69f24-eede-4321-ab8f-ef866d08265e",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\ccwcs\\Github\\CapybaraClicker\\.archify\\architecture-outgame-map-20261208-094957\\candidate.json",
+  "output": "C:\\Users\\ccwcs\\Github\\CapybaraClicker\\.archify\\architecture-outgame-map-20261208-094957\\outgame-map.html",
+  "specification": {
+    "sha256": "3954f29f880b239f8080d61afb953c23fd23bac955eaaa7a178e6322e302c56a",
+    "bytes": 18982
+  },
+  "artifact": {
+    "sha256": "19a026e7ff60a145091b9f6521b2136ee22b618fe7332e89428ee85a1c0ffd1b",
+    "bytes": 1015532
+  }
+}

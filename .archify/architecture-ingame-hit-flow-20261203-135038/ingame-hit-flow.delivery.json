@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "8816ff9f-ea3f-44fe-b657-0ff3a125abe6",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\ccwcs\\Github\\CapybaraClicker\\.archify\\architecture-ingame-hit-flow-20261203-135038\\candidate.json",
+  "output": "C:\\Users\\ccwcs\\Github\\CapybaraClicker\\.archify\\architecture-ingame-hit-flow-20261203-135038\\ingame-hit-flow.html",
+  "specification": {
+    "sha256": "f7806f3a94ebb8a5afbb7df9b932c75e587655c84e15c9d62ffc4625df96a813",
+    "bytes": 11980
+  },
+  "artifact": {
+    "sha256": "0038a7d171d6f921d280f07f8ef0174717bf9b1be3b5e08cace69d5656792a80",
+    "bytes": 976408
+  }
+}
