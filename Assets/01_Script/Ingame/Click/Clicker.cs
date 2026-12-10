@@ -35,10 +35,11 @@ public class Clicker : MonoBehaviour
             return;
         }
 
-        // Capybara가 붙어 있으면 클릭 파워만큼 때린다.
+        // Capybara가 붙어 있으면 클릭 파워에 피버 배율을 곱해 때린다.
         if (hitCollider.TryGetComponent(out Capybara capybara))
         {
-            capybara.Hit(UpgradeManager.Instance.ClickPower, worldPosition, ClickType.Manul);
+            double damage = UpgradeManager.Instance.ClickPower * FeverManager.Instance.ClickMultiplier;
+            capybara.Hit(damage, worldPosition, ClickType.Manul);
         }
     }
 }

@@ -25,6 +25,9 @@ public class Capybara : MonoBehaviour
         // 데미지를 골드 재화로 만들어 더한다.
         CurrencyManager.Instance.Add(new Currency(CurrencyType.Gold, damage));
 
+        // 타격마다 피버 게이지를 충전한다.
+        FeverManager.Instance.AddHitCharge();
+
         // 이번 타격 정보를 묶어 모든 피드백에 전달한다.
         ClickInfo clickInfo = new ClickInfo(damage, hitPosition, clickType);
         foreach (IFeedback feedback in _feedbacks)
