@@ -901,7 +901,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4280690214
   m_fontColor: {r: 0.15, g: 0.15, b: 0.15, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -914,7 +914,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -1054,7 +1054,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 748845264}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2132176124}
+        m_TargetAssemblyTypeName: CalcRequestPractice, Assembly-CSharp
+        m_MethodName: Calculate
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: mul
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &748845264
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1175,7 +1187,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 849392669}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2132176124}
+        m_TargetAssemblyTypeName: CalcRequestPractice, Assembly-CSharp
+        m_MethodName: Calculate
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: div
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &849392669
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1433,7 +1457,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 956858910}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2132176124}
+        m_TargetAssemblyTypeName: CalcRequestPractice, Assembly-CSharp
+        m_MethodName: Calculate
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: sub
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &956858910
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1554,7 +1590,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1112107948}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2132176124}
+        m_TargetAssemblyTypeName: CalcRequestPractice, Assembly-CSharp
+        m_MethodName: Calculate
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: add
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1112107948
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2207,7 +2255,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -2800,9 +2848,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CalcRequestPractice
   _baseUrl: http://127.0.0.1:8000
-  _operation: add
-  _number1: 1
-  _number2: 2
+  _number1Input: {fileID: 499823581}
+  _number2Input: {fileID: 708533442}
+  _resultText: {fileID: 1654830726}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

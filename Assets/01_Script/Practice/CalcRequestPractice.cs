@@ -1,37 +1,57 @@
 using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Networking;
 
-// 서버의 사칙연산 API에 두 수를 쿼리 매개변수로 보내는 연습 스크립트
+// 입력칸의 두 수를 서버의 사칙연산 API에 쿼리 매개변수로 보내고, 결과를 화면에 보여 주는 연습 스크립트
 public class CalcRequestPractice : MonoBehaviour
 {
     [SerializeField] private string _baseUrl = "http://127.0.0.1:8000";
-    [SerializeField] private string _operation = "add";
-    [SerializeField] private int _number1 = 1;
-    [SerializeField] private int _number2 = 2;
+    [SerializeField] private TMP_InputField _number1Input;
+    [SerializeField] private TMP_InputField _number2Input;
+    [SerializeField] private TextMeshProUGUI _resultText;
 
-    private void Start()
+    // 버튼의 On Click()에서 연산 이름(add, sub, mul, div)을 넘겨 부른다
+    public void Calculate(string operation)
     {
-        StartCoroutine(GetResult());
+        // 두 칸이 모두 정수일 때만 서버에 보낸다
+        if (!int.TryParse(_number1Input.text, out int number1) || !int.TryParse(_number2Input.text, out int number2))
+        {
+            _resultText.text = "숫자 두 개를 입력하세요.";
+            return;
+        }
+
+        // 서버에 계산을 요청한다
+        StartCoroutine(GetResult(operation, number1, number2));
     }
 
-    private IEnumerator GetResult()
+    private IEnumerator GetResult(string operation, int number1, int number2)
     {
         // 경로 뒤에 ?이름=값&이름=값으로 두 수를 붙인다
-        string url = $"{_baseUrl}/{_operation}?number1={_number1}&number2={_number2}";
+        string url = $"{_baseUrl}/{operation}?number1={number1}&number2={number2}";
 
         // 주소로 GET 요청을 만들고, 응답이 올 때까지 기다린다
         using UnityWebRequest request = UnityWebRequest.Get(url);
         yield return request.SendWebRequest();
 
-        // 실패했으면 상태 코드와 서버가 보낸 본문을 남기고 끝낸다
+        // 실패했으면 상태 코드와 서버가 보낸 본문을 화면과 Console에 남기고 끝낸다
         if (request.result != UnityWebRequest.Result.Success)
         {
+            _resultText.text = $"실패: {request.responseCode}, {request.downloadHandler.text}";
             Debug.LogError($"계산하지 못했습니다: {request.responseCode}, {request.downloadHandler.text}");
             yield break;
         }
 
-        // 받은 JSON 글자를 그대로 찍는다
+        // 받은 JSON에서 결과 값을 꺼내 화면에 보여 준다
+        CalcResponse response = JsonUtility.FromJson<CalcResponse>(request.downloadHandler.text);
+        _resultText.text = $"결과: {response.result}";
         Debug.Log($"{url} → {request.downloadHandler.text}");
+    }
+
+    // 서버가 돌려주는 {"result": 값} 모양을 담는 틀. 나누기는 소수가 오므로 double로 받는다
+    [System.Serializable]
+    private class CalcResponse
+    {
+        public double result;
     }
 }
