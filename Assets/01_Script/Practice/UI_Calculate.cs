@@ -3,8 +3,8 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Networking;
 
-// 입력칸의 두 수를 서버의 사칙연산 API에 쿼리 매개변수로 보내고, 결과를 화면에 보여 주는 연습 스크립트
-public class CalcRequestPractice : MonoBehaviour
+// 입력칸의 두 수를 버튼(+, -, *, /)으로 서버의 사칙연산 API에 보내고, 결과를 텍스트로 보여 주는 GUI 계산기
+public class UI_Calculate : MonoBehaviour
 {
     [SerializeField] private string _baseUrl = "http://127.0.0.1:8000";
     [SerializeField] private TMP_InputField _number1Input;
