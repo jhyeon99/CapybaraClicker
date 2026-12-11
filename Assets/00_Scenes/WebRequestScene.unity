@@ -475,6 +475,7 @@ GameObject:
   - component: {fileID: 2132176123}
   - component: {fileID: 2132176122}
   - component: {fileID: 2132176121}
+  - component: {fileID: 2132176124}
   m_Layer: 0
   m_Name: WebRequestPractice
   m_TagString: Untagged
@@ -524,6 +525,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2132176124
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2132176120}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 566a8c9833bc42d4a884ab4d0dd176d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CalcRequestPractice
+  _baseUrl: http://127.0.0.1:8000
+  _operation: add
+  _number1: 1
+  _number2: 2
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
