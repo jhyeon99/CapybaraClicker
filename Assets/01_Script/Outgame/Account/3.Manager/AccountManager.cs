@@ -1,3 +1,5 @@
+using Cysharp.Threading.Tasks;
+
 // 인증 서비스로 가입과 로그인을 맡기고, 로그인한 계정의 이메일을 들고 있는 싱글톤 클래스.
 public class AccountManager : SingletonBehaviour<AccountManager>
 {
@@ -18,10 +20,10 @@ public class AccountManager : SingletonBehaviour<AccountManager>
         _authService = new LocalAuthService();
     }
 
-    public AuthResult Login(Account account)
+    public async UniTask<AuthResult> LoginAsync(Account account)
     {
-        // 인증 서비스에 로그인을 맡긴다.
-        AuthResult result = _authService.Login(account);
+        // 인증 서비스에 로그인을 맡기고 응답을 기다린다.
+        AuthResult result = await _authService.LoginAsync(account);
 
         // 성공하면 그 계정의 이메일을 들고 있는다.
         if (result.IsSuccess)
@@ -33,10 +35,10 @@ public class AccountManager : SingletonBehaviour<AccountManager>
         return result;
     }
 
-    public AuthResult Register(Account account)
+    public async UniTask<AuthResult> RegisterAsync(Account account)
     {
-        // 인증 서비스에 가입을 맡긴다.
-        AuthResult result = _authService.Register(account);
+        // 인증 서비스에 가입을 맡기고 응답을 기다린다.
+        AuthResult result = await _authService.RegisterAsync(account);
 
         // 성공하면 그 계정의 이메일을 들고 있는다.
         if (result.IsSuccess)

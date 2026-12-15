@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
@@ -25,6 +26,9 @@ public class UI_Login : MonoBehaviour
     private readonly ISpecification<string> _emailSpecification = new EmailSpecification();
     private readonly ISpecification<string> _passwordSpecification = new PasswordSpecification();
     private readonly LoginOrRegisterUseCase _loginOrRegisterUseCase = new LoginOrRegisterUseCase();
+
+    // 가입·로그인 응답을 기다리는 중인지. 기다리는 동안 다시 누르거나 글자를 바꾸지 못하게 한다.
+    private bool _isRequesting;
 
     private bool _isLoading;
 
@@ -107,30 +111,59 @@ public class UI_Login : MonoBehaviour
             _messageText.text = string.Empty;
         }
 
-        // 불러오는 중이 아니고 유스케이스가 할 수 있다고 할 때만 버튼을 누를 수 있게 한다.
-        _loginButton.interactable = !_isLoading && _loginOrRegisterUseCase.CanExecute(email, password);
+        // 응답을 기다리거나 불러오는 중이 아니고, 유스케이스가 할 수 있다고 할 때만 버튼을 누를 수 있게 한다.
+        _loginButton.interactable = !_isRequesting && !_isLoading && _loginOrRegisterUseCase.CanExecute(email, password);
     }
 
-    private void OnLoginButtonClicked()
+    // 버튼 이벤트는 반환값을 받을 수 없으므로 async void로 받고, 안에서 예외를 모두 잡는다.
+    private async void OnLoginButtonClicked()
     {
-        // 이미 게임 씬을 불러오는 중이면 다시 하지 않는다.
-        if (_isLoading)
+        // 응답을 기다리는 중이거나 게임 씬을 불러오는 중이면 다시 하지 않는다.
+        if (_isRequesting || _isLoading)
         {
             return;
         }
 
         // 두 칸이 명세를 지키지 않으면 하지 않는다.
-        if (!_loginOrRegisterUseCase.CanExecute(_emailInput.text, _passwordInput.text))
+        string email = _emailInput.text;
+        string password = _passwordInput.text;
+        if (!_loginOrRegisterUseCase.CanExecute(email, password))
         {
             return;
         }
 
-        // 두 칸의 글자를 유스케이스에 넘겨 가입 또는 로그인을 한다.
-        AuthResult result = _loginOrRegisterUseCase.Execute(_emailInput.text, _passwordInput.text);
+        // 기다리는 동안 버튼과 두 칸을 잠그고 안내 글을 보여 준다.
+        SetRequesting(true);
+        _messageText.text = "로그인 중...";
 
-        // 실패하면 이유를 안내 글에 보여 주고 끝낸다.
+        // 유스케이스에 가입 또는 로그인을 맡기고 응답을 기다린다. 실패해 던져진 예외는 여기서 잡는다.
+        AuthResult result;
+        try
+        {
+            result = await _loginOrRegisterUseCase.ExecuteAsync(email, password);
+        }
+        catch (Exception exception)
+        {
+            Debug.LogException(exception);
+            if (this != null)
+            {
+                SetRequesting(false);
+                _messageText.text = "로그인 중 오류가 발생했습니다. 다시 시도해 주세요.";
+            }
+
+            return;
+        }
+
+        // 기다리는 동안 화면이 사라졌으면 UI를 건드리지 않는다.
+        if (this == null)
+        {
+            return;
+        }
+
+        // 실패하면 잠금을 풀고 이유를 안내 글에 보여 준 뒤 끝낸다.
         if (!result.IsSuccess)
         {
+            SetRequesting(false);
             _messageText.text = ToFailMessage(result.FailReason);
             return;
         }
@@ -140,8 +173,21 @@ public class UI_Login : MonoBehaviour
         _messageText.text = message;
         Debug.Log(message);
 
-        // 로딩 화면을 보이며 게임 씬을 불러온다.
+        // 로딩 화면을 보이며 게임 씬을 불러온다(씬이 바뀌므로 잠금은 풀지 않는다).
         StartCoroutine(LoadGameSceneRoutine());
+    }
+
+    private void SetRequesting(bool isRequesting)
+    {
+        // 응답 대기 상태를 기록한다.
+        _isRequesting = isRequesting;
+
+        // 기다리는 동안에는 두 칸에 글자를 바꾸지 못하게 한다.
+        _emailInput.interactable = !isRequesting;
+        _passwordInput.interactable = !isRequesting;
+
+        // 버튼은 대기 상태와 지금 글자를 함께 보고 정한다.
+        _loginButton.interactable = !isRequesting && !_isLoading && _loginOrRegisterUseCase.CanExecute(_emailInput.text, _passwordInput.text);
     }
 
     private IEnumerator LoadGameSceneRoutine()
