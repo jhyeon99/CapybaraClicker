@@ -9,4 +9,7 @@ public enum AuthFailReason
 
     // 비밀번호가 맞지 않는다.
     WrongPassword,
+
+    // 서버에 닿지 못했거나 서버가 요청을 처리하지 못했다.
+    ServerUnavailable,
 }

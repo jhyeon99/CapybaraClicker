@@ -232,6 +232,8 @@ public class UI_Login : MonoBehaviour
                 return "가입되지 않은 계정입니다.";
             case AuthFailReason.WrongPassword:
                 return "비밀번호가 맞지 않습니다.";
+            case AuthFailReason.ServerUnavailable:
+                return "서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.";
             default:
                 return "로그인에 실패했습니다.";
         }
