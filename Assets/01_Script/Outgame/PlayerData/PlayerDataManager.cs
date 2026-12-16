@@ -1,9 +1,13 @@
+using System;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 // 통합 저장소를 하나 만들어 씬이 바뀌어도 들고 있고, 자동 저장 시각을 재는 매니저.
 public class PlayerDataManager : SingletonBehaviour<PlayerDataManager>
 {
+    private const int MaxLoadAttempts = 3;
+    private static readonly TimeSpan RetryDelay = TimeSpan.FromSeconds(1);
+
     private PlayerDataRepository _repository;
 
     public ICurrencyRepository CurrencyRepository => _repository;
@@ -15,10 +19,10 @@ public class PlayerDataManager : SingletonBehaviour<PlayerDataManager>
         DontDestroyOnLoad(gameObject);
     }
 
-    // 로그인한 계정의 데이터를 불러온다.
-    public UniTask LoadAsync(string email)
+    // 로그인한 계정의 데이터를 불러온다. 3번 모두 실패하면 false다.
+    public UniTask<bool> LoadAsync(string email)
     {
-        return _repository.LoadAsync(email);
+        return _repository.LoadAsync(email, MaxLoadAttempts, RetryDelay);
     }
 
     private void Update()

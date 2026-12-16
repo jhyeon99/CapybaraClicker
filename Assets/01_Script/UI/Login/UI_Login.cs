@@ -23,6 +23,10 @@ public class UI_Login : MonoBehaviour
     [SerializeField] private Slider _progressSlider;
     [SerializeField] private TextMeshProUGUI _progressText;
 
+    // 데이터를 끝내 불러오지 못했을 때 게임 재시작을 안내하는 팝업.
+    [SerializeField] private GameObject _restartPopup;
+    [SerializeField] private Button _restartButton;
+
     private readonly ISpecification<string> _emailSpecification = new EmailSpecification();
     private readonly ISpecification<string> _passwordSpecification = new PasswordSpecification();
     private readonly LoginOrRegisterUseCase _loginOrRegisterUseCase = new LoginOrRegisterUseCase();
@@ -52,9 +56,11 @@ public class UI_Login : MonoBehaviour
         // 로그인 화면을 보이고 로딩 화면은 숨긴다.
         _loginPanel.SetActive(true);
         _loadingPanel.SetActive(false);
+        _restartPopup.SetActive(false);
 
         // 로그인 버튼 클릭을 받는다.
         _loginButton.onClick.AddListener(OnLoginButtonClicked);
+        _restartButton.onClick.AddListener(OnRestartButtonClicked);
 
         // 두 칸에 글자를 칠 때마다 검사한다.
         _emailInput.onValueChanged.AddListener(OnInputChanged);
@@ -70,6 +76,12 @@ public class UI_Login : MonoBehaviour
         if (_loginButton != null)
         {
             _loginButton.onClick.RemoveListener(OnLoginButtonClicked);
+        }
+
+        // 재시작 버튼이 남아 있으면 클릭 구독을 해제한다.
+        if (_restartButton != null)
+        {
+            _restartButton.onClick.RemoveListener(OnRestartButtonClicked);
         }
 
         // 이메일 칸이 남아 있으면 글자 변경 구독을 해제한다.
@@ -173,15 +185,36 @@ public class UI_Login : MonoBehaviour
         _messageText.text = message;
         Debug.Log(message);
 
-        // 로그인한 계정의 데이터를 불러온 뒤 게임 씬을 연다.
-        await PlayerDataManager.Instance.LoadAsync(AccountManager.Instance.Email);
+        // 데이터를 불러오는 동안 로그인 화면을 숨겨 다른 버튼을 누르지 못하게 한다(잠금도 풀지 않는다).
+        _loginPanel.SetActive(false);
+        _loadingPanel.SetActive(true);
+        _progressSlider.value = 0f;
+        _progressText.text = "데이터 불러오는 중...";
+
+        // 실패하면 저장소가 3번까지 다시 해 본다.
+        bool isLoaded = await PlayerDataManager.Instance.LoadAsync(AccountManager.Instance.Email);
         if (this == null)
         {
             return;
         }
 
+        // 끝내 실패하면 게임 재시작을 안내한다.
+        if (!isLoaded)
+        {
+            _loadingPanel.SetActive(false);
+            _restartPopup.SetActive(true);
+            return;
+        }
+
         // 로딩 화면을 보이며 게임 씬을 불러온다(씬이 바뀌므로 잠금은 풀지 않는다).
         StartCoroutine(LoadGameSceneRoutine());
+    }
+
+    private void OnRestartButtonClicked()
+    {
+        // 로그아웃하고 로그인 씬을 처음부터 다시 연다.
+        AccountManager.Instance.Logout();
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     private void SetRequesting(bool isRequesting)

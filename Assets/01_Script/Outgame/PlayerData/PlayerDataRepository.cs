@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
+using UnityEngine;
 
 // 재화와 업그레이드 레벨을 PlayerData 하나에 들고 있다가 저장소에 저장하는 통합 저장소.
 // 저장 전략: 마지막 변경 3초 뒤에 저장하고, 계속 바뀌어도 3초마다는 저장한다. 젬(하드 커런시)은 바뀌면 바로 저장한다.
@@ -27,16 +28,34 @@ public class PlayerDataRepository : ICurrencyRepository, IUpgradeRepository
         _now = now;
     }
 
-    // 계정의 데이터를 불러온다.
-    public async UniTask LoadAsync(string email)
+    // 계정의 데이터를 불러온다. 실패하면 maxAttempts번까지 다시 해 보고, 끝내 실패하면 false다.
+    public async UniTask<bool> LoadAsync(string email, int maxAttempts, TimeSpan retryDelay)
     {
         // 다른 계정으로 바뀌기 전에 아직 안 쓴 변경을 저장하고, 불러오기 전까지는 저장하지 않는다.
         SaveNow();
         _email = null;
 
-        _data = await _store.LoadAsync(email) ?? new PlayerData();
-        _email = email;
-        _isDirty = false;
+        for (int attempt = 1; attempt <= maxAttempts; attempt++)
+        {
+            try
+            {
+                _data = await _store.LoadAsync(email) ?? new PlayerData();
+                _email = email;
+                _isDirty = false;
+                return true;
+            }
+            catch (Exception exception)
+            {
+                Debug.LogWarning($"플레이어 데이터를 불러오지 못했습니다 ({attempt}/{maxAttempts}): {exception.Message}");
+            }
+
+            if (attempt < maxAttempts && retryDelay > TimeSpan.Zero)
+            {
+                await UniTask.Delay(retryDelay, ignoreTimeScale: true);
+            }
+        }
+
+        return false;
     }
 
     public Currency Load(CurrencyType type)
