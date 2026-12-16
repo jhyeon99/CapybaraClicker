@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 
 // 재화와 업그레이드 레벨을 PlayerData 하나에 들고 있다가 저장소에 저장하는 통합 저장소.
-// 저장 전략: 마지막 변경 3초 뒤에 한 번 저장한다. 젬(하드 커런시)은 바뀌면 바로 저장한다.
+// 저장 전략: 마지막 변경 3초 뒤에 저장하고, 계속 바뀌어도 3초마다는 저장한다. 젬(하드 커런시)은 바뀌면 바로 저장한다.
 public class PlayerDataRepository : ICurrencyRepository, IUpgradeRepository
 {
     public const float SaveDelaySeconds = 3f;
@@ -19,6 +19,7 @@ public class PlayerDataRepository : ICurrencyRepository, IUpgradeRepository
 
     private bool _isDirty;
     private float _lastChangeTime;
+    private float _firstChangeTime;
 
     public PlayerDataRepository(IPlayerDataStore store, Func<float> now)
     {
@@ -71,7 +72,14 @@ public class PlayerDataRepository : ICurrencyRepository, IUpgradeRepository
     // 매 프레임 불러, 마지막 변경에서 3초가 지났으면 저장한다.
     public void Tick()
     {
-        if (_isDirty && _now() - _lastChangeTime >= SaveDelaySeconds)
+        if (!_isDirty)
+        {
+            return;
+        }
+
+        // 마지막 변경에서 3초가 지났거나(멈추면 저장), 저장 안 된 첫 변경에서 3초가 지났으면(계속 바뀌어도 3초마다 저장) 저장한다.
+        float now = _now();
+        if (now - _lastChangeTime >= SaveDelaySeconds || now - _firstChangeTime >= SaveDelaySeconds)
         {
             SaveNow();
         }
@@ -91,7 +99,12 @@ public class PlayerDataRepository : ICurrencyRepository, IUpgradeRepository
 
     private void MarkDirty()
     {
-        // 바뀔 때마다 시각을 새로 적어, 연달아 바뀌면 저장이 뒤로 밀린다.
+        // 저장 안 된 첫 변경 시각과 마지막 변경 시각을 적는다.
+        if (!_isDirty)
+        {
+            _firstChangeTime = _now();
+        }
+
         _isDirty = true;
         _lastChangeTime = _now();
     }

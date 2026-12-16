@@ -59,19 +59,33 @@ public class PlayerDataRepositoryTests
     }
 
     [Test]
-    public void 연달아_바뀌면_마지막_변경에서_3초_뒤에_저장한다()
+    public void 쉬지_않고_바뀌어도_3초마다_저장한다()
+    {
+        Load();
+
+        // 0.5초마다 골드가 바뀌어 마지막 변경 3초 뒤는 오지 않는다.
+        for (int i = 0; i <= 18; i++)
+        {
+            _now = i * 0.5f;
+            _repository.Save(new Currency(CurrencyType.Gold, i + 1));
+            _repository.Tick();
+        }
+
+        // 0초에 시작한 변경은 3초에, 3.5초에 시작한 변경은 6.5초에 저장된다(9초까지).
+        Assert.That(_store.SaveCalls, Is.EqualTo(2));
+    }
+
+    [Test]
+    public void 저장한_뒤_바뀐_것이_없으면_다시_저장하지_않는다()
     {
         Load();
 
         _repository.Save(new Currency(CurrencyType.Gold, 10));
-        _now = 2f;
-        _repository.SaveLevel(UpgradeType.ClickFlat, 1);
-        _now = 4f;
+        _now = 3f;
         _repository.Tick();
-        Assert.That(_store.SaveCalls, Is.EqualTo(0));
+        _now = 10f;
+        _repository.Tick();
 
-        _now = 5f;
-        _repository.Tick();
         Assert.That(_store.SaveCalls, Is.EqualTo(1));
     }
 
