@@ -1,10 +1,42 @@
+using System;
 using System.Collections.Generic;
+using Cysharp.Threading.Tasks;
 
-// 재화와 업그레이드 레벨을 한 PlayerData에 모아 저장하고 불러오는 통합 저장소.
+// 재화와 업그레이드 레벨을 PlayerData 하나에 들고 있다가 저장소에 저장하는 통합 저장소.
+// 저장 전략: 마지막 변경 3초 뒤에 한 번 저장한다. 젬(하드 커런시)은 바뀌면 바로 저장한다.
 public class PlayerDataRepository : ICurrencyRepository, IUpgradeRepository
 {
+    public const float SaveDelaySeconds = 3f;
+
+    private readonly IPlayerDataStore _store;
+    private readonly Func<float> _now;
+
     // 캐싱하고 있는 플레이어 데이터
-    private readonly PlayerData _data = new PlayerData();
+    private PlayerData _data = new PlayerData();
+
+    // 불러오기에 성공한 계정. 없으면 저장하지 않는다.
+    private string _email;
+
+    private bool _isDirty;
+    private float _lastChangeTime;
+
+    public PlayerDataRepository(IPlayerDataStore store, Func<float> now)
+    {
+        _store = store;
+        _now = now;
+    }
+
+    // 계정의 데이터를 불러온다.
+    public async UniTask LoadAsync(string email)
+    {
+        // 다른 계정으로 바뀌기 전에 아직 안 쓴 변경을 저장하고, 불러오기 전까지는 저장하지 않는다.
+        SaveNow();
+        _email = null;
+
+        _data = await _store.LoadAsync(email) ?? new PlayerData();
+        _email = email;
+        _isDirty = false;
+    }
 
     public Currency Load(CurrencyType type)
     {
@@ -14,6 +46,15 @@ public class PlayerDataRepository : ICurrencyRepository, IUpgradeRepository
     public void Save(Currency currency)
     {
         _data.currencies[currency.Type] = currency.Amount;
+
+        // 젬은 잃으면 안 되므로 바로 저장한다.
+        if (currency.Type == CurrencyType.Gem)
+        {
+            SaveNow();
+            return;
+        }
+
+        MarkDirty();
     }
 
     public int LoadLevel(UpgradeType type)
@@ -24,5 +65,34 @@ public class PlayerDataRepository : ICurrencyRepository, IUpgradeRepository
     public void SaveLevel(UpgradeType type, int level)
     {
         _data.upgrades[type] = level;
+        MarkDirty();
+    }
+
+    // 매 프레임 불러, 마지막 변경에서 3초가 지났으면 저장한다.
+    public void Tick()
+    {
+        if (_isDirty && _now() - _lastChangeTime >= SaveDelaySeconds)
+        {
+            SaveNow();
+        }
+    }
+
+    // 기다리지 않고 지금 저장한다. 불러온 계정이 없으면 하지 않는다.
+    public void SaveNow()
+    {
+        if (_email == null)
+        {
+            return;
+        }
+
+        _store.Save(_email, _data);
+        _isDirty = false;
+    }
+
+    private void MarkDirty()
+    {
+        // 바뀔 때마다 시각을 새로 적어, 연달아 바뀌면 저장이 뒤로 밀린다.
+        _isDirty = true;
+        _lastChangeTime = _now();
     }
 }

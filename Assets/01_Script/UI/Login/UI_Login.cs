@@ -173,6 +173,13 @@ public class UI_Login : MonoBehaviour
         _messageText.text = message;
         Debug.Log(message);
 
+        // 로그인한 계정의 데이터를 불러온 뒤 게임 씬을 연다.
+        await PlayerDataManager.Instance.LoadAsync(AccountManager.Instance.Email);
+        if (this == null)
+        {
+            return;
+        }
+
         // 로딩 화면을 보이며 게임 씬을 불러온다(씬이 바뀌므로 잠금은 풀지 않는다).
         StartCoroutine(LoadGameSceneRoutine());
     }
