@@ -15,7 +15,7 @@ public class PlayerDataManager : SingletonBehaviour<PlayerDataManager>
 
     protected override void OnAwake()
     {
-        _repository = new PlayerDataRepository(new ServerPlayerDataStore(), () => Time.unscaledTime);
+        _repository = new PlayerDataRepository(new SupabasePlayerDataStore(), () => Time.unscaledTime);
         DontDestroyOnLoad(gameObject);
     }
 
