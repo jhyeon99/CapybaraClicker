@@ -69,6 +69,46 @@ public class UI_Login : MonoBehaviour
 
         // 지금 글자로 안내 글과 버튼을 한 번 맞춘다.
         RefreshValidation();
+
+        // 지난번 로그인이 남아 있으면 이어서 들어간다.
+        TryAutoLogin();
+    }
+
+    // Start에서 기다릴 수 없으므로 async void로 받고, 안에서 예외를 모두 잡는다.
+    private async void TryAutoLogin()
+    {
+        // 기다리는 동안 버튼과 두 칸을 잠그고 안내 글을 보여 준다.
+        SetRequesting(true);
+        _messageText.text = "자동 로그인 중...";
+
+        // 남은 로그인이 있는지 묻는다. 실패해 던져진 예외는 여기서 잡는다.
+        bool isLoggedIn;
+        try
+        {
+            isLoggedIn = await AccountManager.Instance.TryAutoLoginAsync();
+        }
+        catch (Exception exception)
+        {
+            Debug.LogException(exception);
+            isLoggedIn = false;
+        }
+
+        // 기다리는 동안 화면이 사라졌으면 UI를 건드리지 않는다.
+        if (this == null)
+        {
+            return;
+        }
+
+        // 이어 갈 로그인이 없으면 잠금을 풀고 직접 로그인하게 한다.
+        if (!isLoggedIn)
+        {
+            SetRequesting(false);
+            _messageText.text = string.Empty;
+            return;
+        }
+
+        // 이어 가면 직접 로그인했을 때와 같이 데이터를 불러오고 게임 씬으로 간다.
+        await EnterGameAsync();
     }
 
     private void Unsubscribe()
@@ -181,7 +221,14 @@ public class UI_Login : MonoBehaviour
             return;
         }
 
-        // 성공하면 로그인한 이메일을 안내 글과 Console에 남긴다.
+        // 성공하면 데이터를 불러오고 게임 씬으로 간다.
+        await EnterGameAsync();
+    }
+
+    // 로그인한 뒤 데이터와 기획 표를 불러오고 게임 씬을 연다. 끝내 실패하면 재시작 팝업을 보인다.
+    private async UniTask EnterGameAsync()
+    {
+        // 로그인한 이메일을 안내 글과 Console에 남긴다.
         string message = $"로그인 성공! {AccountManager.Instance.Email}";
         _messageText.text = message;
         Debug.Log(message);
