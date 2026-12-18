@@ -8,6 +8,9 @@ public static class ServerApi
     // 내 컴퓨터에서 켠 게임 서버의 주소.
     private const string BaseUrl = "http://127.0.0.1:8000";
 
+    // 로그인하면 받은 토큰. 있으면 모든 요청에 붙여 서버가 계정을 알게 한다.
+    public static string AccessToken { get; set; }
+
     // 경로로 GET 요청을 보내고, 답이 오면 상태 코드와 본문을 돌려준다.
     public static async UniTask<ServerResponse> GetAsync(string path)
     {
@@ -32,6 +35,12 @@ public static class ServerApi
 
     private static async UniTask<ServerResponse> SendAsync(UnityWebRequest request, string path)
     {
+        // 로그인한 뒤라면 토큰을 붙인다.
+        if (!string.IsNullOrEmpty(AccessToken))
+        {
+            request.SetRequestHeader("Authorization", "Bearer " + AccessToken);
+        }
+
         // 요청을 보내고 답이 올 때까지 기다린다. UniTask는 실패한 요청을 예외로 알린다.
         try
         {
