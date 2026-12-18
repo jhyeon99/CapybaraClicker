@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using Cysharp.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -192,7 +193,8 @@ public class UI_Login : MonoBehaviour
         _progressText.text = "데이터 불러오는 중...";
 
         // 실패하면 저장소가 3번까지 다시 해 본다.
-        bool isLoaded = await PlayerDataManager.Instance.LoadAsync(AccountManager.Instance.Email);
+        bool isLoaded = await PlayerDataManager.Instance.LoadAsync(AccountManager.Instance.Email)
+            && await LoadGameTablesAsync();
         if (this == null)
         {
             return;
@@ -208,6 +210,31 @@ public class UI_Login : MonoBehaviour
 
         // 로딩 화면을 보이며 게임 씬을 불러온다(씬이 바뀌므로 잠금은 풀지 않는다).
         StartCoroutine(LoadGameSceneRoutine());
+    }
+
+    // 모두가 같이 쓰는 기획 표를 서버에서 받는다. 3번 모두 실패하면 false다.
+    private static async UniTask<bool> LoadGameTablesAsync()
+    {
+        for (int attempt = 1; attempt <= 3; attempt++)
+        {
+            try
+            {
+                await ServerGameTables.LoadAsync();
+                return true;
+            }
+            catch (Exception exception)
+            {
+                Debug.LogWarning($"기획 표를 받지 못했습니다 ({attempt}/3): {exception.Message}");
+            }
+
+            // 다음 시도 전에 1초 기다린다.
+            if (attempt < 3)
+            {
+                await UniTask.Delay(TimeSpan.FromSeconds(1), ignoreTimeScale: true);
+            }
+        }
+
+        return false;
     }
 
     private void OnRestartButtonClicked()

@@ -40,7 +40,7 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
             SceneManager.LoadScene(LoginSceneName);
 
             // 씬이 바뀌기 전까지 다른 컴포넌트가 읽을 수 있게 레벨 0으로 만든다.
-            _upgrades = CreateUpgrades(_specTable, null);
+            _upgrades = CreateUpgrades(GetSpecs(), null);
             return;
         }
 
@@ -48,7 +48,7 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
         _repository = PlayerDataManager.Instance.UpgradeRepository;
 
         // 표의 줄마다 저장된 레벨의 업그레이드를 만든다.
-        _upgrades = CreateUpgrades(_specTable, _repository);
+        _upgrades = CreateUpgrades(GetSpecs(), _repository);
     }
 
     public IReadOnlyUpgrade Get(UpgradeType type)
@@ -74,21 +74,27 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
         return true;
     }
 
-    private static Upgrade[] CreateUpgrades(UpgradeSpecTableSO table, IUpgradeRepository repository)
+    // 로그인할 때 서버에서 받은 표를 쓰고, 받은 적이 없으면(게임 씬을 바로 플레이) 에셋 표를 쓴다.
+    private IReadOnlyList<UpgradeSpec> GetSpecs()
+    {
+        return ServerGameTables.UpgradeSpecs ?? (_specTable != null ? _specTable.Specs : null);
+    }
+
+    private static Upgrade[] CreateUpgrades(IReadOnlyList<UpgradeSpec> specs, IUpgradeRepository repository)
     {
         // 표가 없으면 만들 수 없다.
-        if (table == null)
+        if (specs == null)
         {
-            throw new InvalidOperationException("UpgradeSpecTableSO가 연결되지 않았습니다.");
+            throw new InvalidOperationException("업그레이드 표가 없습니다. 서버에서 받지 못했고 UpgradeSpecTableSO도 연결되지 않았습니다.");
         }
 
         // 표의 줄마다 저장된 레벨의 업그레이드를 종류 칸에 넣으며 겹친 종류를 모은다.
         Upgrade[] upgrades = new Upgrade[Enum.GetValues(typeof(UpgradeType)).Length];
         List<string> duplicated = new List<string>();
-        for (int i = 0; i < table.Specs.Count; i++)
+        for (int i = 0; i < specs.Count; i++)
         {
             // 저장된 레벨을 불러와 0부터 최대 레벨 사이로 자른다. 저장소가 없으면 0이다.
-            UpgradeSpec spec = table.Specs[i];
+            UpgradeSpec spec = specs[i];
             int savedLevel = repository != null ? repository.LoadLevel(spec.Type) : 0;
             int level = Math.Clamp(savedLevel, 0, Math.Max(0, spec.MaxLevel));
 
