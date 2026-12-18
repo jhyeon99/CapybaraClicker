@@ -68,12 +68,6 @@ public class SupabaseAuthService : IAuthService
         return AuthResult.Fail(AuthFailReason.ServerUnavailable);
     }
 
-    public async UniTask<string> RestoreAsync()
-    {
-        // 남겨 둔 세션을 갱신해 이어 가고, 그 계정의 이메일을 돌려준다.
-        return await SupabaseApi.TryRestoreSessionAsync() ? SupabaseApi.Email : null;
-    }
-
     public void Logout()
     {
         // 들고 있던 세션(토큰과 계정 ID)을 버린다.

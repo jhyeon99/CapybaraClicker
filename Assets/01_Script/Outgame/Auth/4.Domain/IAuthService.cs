@@ -10,9 +10,6 @@ public interface IAuthService
     // 계정으로 로그인한다. 없는 이메일이거나 비밀번호가 다르면 실패 결과를 돌려준다.
     UniTask<AuthResult> LoginAsync(Account account);
 
-    // 지난번 로그인을 이어서 로그인한다. 이어 갈 로그인이 없으면 null, 있으면 그 계정의 이메일을 돌려준다.
-    UniTask<string> RestoreAsync();
-
     // 로그아웃한다.
     void Logout();
 }

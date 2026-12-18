@@ -13,9 +13,6 @@ public static class SupabaseApi
     private const string RefreshPath = "/auth/v1/token?grant_type=refresh_token";
     private const long Unauthorized = 401;
 
-    // 다음에 켰을 때 자동 로그인하도록 refresh_token을 남겨 두는 PlayerPrefs 키.
-    private const string SavedRefreshTokenKey = "SupabaseSession_RefreshToken";
-
     // 갱신 중이면 그 작업. 저장이 여러 번 겹쳐도 갱신은 한 번만 한다.
     private static UniTask<bool>? _refreshing;
 
@@ -23,8 +20,6 @@ public static class SupabaseApi
     public static string AccessToken { get; private set; }
 
     public static string UserId { get; private set; }
-
-    public static string Email { get; private set; }
 
     private static string RefreshToken { get; set; }
 
@@ -41,7 +36,6 @@ public static class SupabaseApi
     private class UserResponse
     {
         public string id;
-        public string email;
     }
 
     [Serializable]
@@ -71,11 +65,6 @@ public static class SupabaseApi
         AccessToken = session.access_token;
         RefreshToken = session.refresh_token;
         UserId = session.user.id;
-        Email = session.user.email;
-
-        // 갱신할 때마다 새 refresh_token이 오므로 매번 덮어 쓴다.
-        PlayerPrefs.SetString(SavedRefreshTokenKey, RefreshToken ?? string.Empty);
-        PlayerPrefs.Save();
         return true;
     }
 
@@ -85,31 +74,6 @@ public static class SupabaseApi
         AccessToken = null;
         RefreshToken = null;
         UserId = null;
-        Email = null;
-
-        // 남겨 둔 refresh_token도 지워 다음에 자동 로그인하지 않게 한다.
-        PlayerPrefs.DeleteKey(SavedRefreshTokenKey);
-        PlayerPrefs.Save();
-    }
-
-    // 남겨 둔 refresh_token으로 새 세션을 받는다. 남긴 것이 없거나 만료됐으면 false다.
-    public static async UniTask<bool> TryRestoreSessionAsync()
-    {
-        // 남긴 것이 없으면 할 수 없다.
-        RefreshToken = PlayerPrefs.GetString(SavedRefreshTokenKey, string.Empty);
-        if (RefreshToken.Length == 0)
-        {
-            return false;
-        }
-
-        // 갱신에 실패하면 쓸 수 없는 토큰이므로 지운다.
-        if (await RequestRefreshAsync())
-        {
-            return true;
-        }
-
-        ClearSession();
-        return false;
     }
 
     // 경로로 GET 요청을 보내고, 답이 오면 상태 코드와 본문을 돌려준다.

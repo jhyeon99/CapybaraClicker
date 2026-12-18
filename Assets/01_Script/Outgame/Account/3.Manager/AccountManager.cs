@@ -50,21 +50,6 @@ public class AccountManager : SingletonBehaviour<AccountManager>
         return result;
     }
 
-    // 지난번 로그인을 이어서 로그인한다. 이어 가면 true다.
-    public async UniTask<bool> TryAutoLoginAsync()
-    {
-        // 인증 서비스에 이어 갈 로그인이 있는지 묻는다.
-        string email = await _authService.RestoreAsync();
-
-        // 있으면 그 계정의 이메일을 들고 있는다.
-        if (email != null)
-        {
-            Email = email;
-        }
-
-        return email != null;
-    }
-
     public void Logout()
     {
         // 인증 서비스에 로그아웃을 맡긴다.

@@ -69,12 +69,6 @@ public class LocalAuthService : IAuthService
         return UniTask.FromResult(AuthResult.Success());
     }
 
-    public UniTask<string> RestoreAsync()
-    {
-        // 이 기기 계정은 로그인 상태를 남기지 않으므로 이어 갈 로그인이 없다.
-        return UniTask.FromResult<string>(null);
-    }
-
     public void Logout()
     {
         // 이 기기에는 로그인 상태를 따로 저장하지 않으므로 지울 것이 없다.
