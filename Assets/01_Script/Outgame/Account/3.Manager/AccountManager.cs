@@ -17,7 +17,7 @@ public class AccountManager : SingletonBehaviour<AccountManager>
         DontDestroyOnLoad(gameObject);
 
         // 게임 서버로 가입과 로그인을 하는 인증 서비스를 만든다.
-        _authService = new ServerAuthService();
+        _authService = new SupabaseAuthService();
     }
 
     public async UniTask<AuthResult> LoginAsync(Account account)
