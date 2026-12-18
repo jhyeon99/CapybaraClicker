@@ -74,10 +74,10 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
         return true;
     }
 
-    // 로그인할 때 Supabase에서 받은 표를 쓰고, 받은 적이 없으면(게임 씬을 바로 플레이) 에셋 표를 쓴다.
+    // 로그인할 때 서버에서 받은 표를 쓰고, 받은 적이 없으면(게임 씬을 바로 플레이) 에셋 표를 쓴다.
     private IReadOnlyList<UpgradeSpec> GetSpecs()
     {
-        return SupabaseGameTables.UpgradeSpecs ?? (_specTable != null ? _specTable.Specs : null);
+        return ServerGameTables.UpgradeSpecs ?? (_specTable != null ? _specTable.Specs : null);
     }
 
     private static Upgrade[] CreateUpgrades(IReadOnlyList<UpgradeSpec> specs, IUpgradeRepository repository)
@@ -85,7 +85,7 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
         // 표가 없으면 만들 수 없다.
         if (specs == null)
         {
-            throw new InvalidOperationException("업그레이드 표가 없습니다. Supabase에서 받지 못했고 UpgradeSpecTableSO도 연결되지 않았습니다.");
+            throw new InvalidOperationException("업그레이드 표가 없습니다. 서버에서 받지 못했고 UpgradeSpecTableSO도 연결되지 않았습니다.");
         }
 
         // 표의 줄마다 저장된 레벨의 업그레이드를 종류 칸에 넣으며 겹친 종류를 모은다.

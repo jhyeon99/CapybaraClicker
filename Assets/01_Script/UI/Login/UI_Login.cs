@@ -212,14 +212,14 @@ public class UI_Login : MonoBehaviour
         StartCoroutine(LoadGameSceneRoutine());
     }
 
-    // 모두가 같이 쓰는 기획 표를 Supabase에서 받는다. 3번 모두 실패하면 false다.
+    // 모두가 같이 쓰는 기획 표를 서버에서 받는다. 3번 모두 실패하면 false다.
     private static async UniTask<bool> LoadGameTablesAsync()
     {
         for (int attempt = 1; attempt <= 3; attempt++)
         {
             try
             {
-                await SupabaseGameTables.LoadAsync();
+                await ServerGameTables.LoadAsync();
                 return true;
             }
             catch (Exception exception)

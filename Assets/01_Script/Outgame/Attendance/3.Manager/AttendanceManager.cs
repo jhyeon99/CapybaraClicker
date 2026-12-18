@@ -7,7 +7,7 @@ public class AttendanceManager : SingletonBehaviour<AttendanceManager>
 {
     private const string LoginSceneName = "LoginScene";
 
-    // Supabase에서 보상표를 받지 못했을 때(게임 씬을 바로 플레이) 대신 쓰는 보상 CSV.
+    // 서버에서 보상표를 받지 못했을 때(게임 씬을 바로 플레이) 대신 쓰는 보상 CSV.
     [SerializeField] private TextAsset _rewardCsv;
 
     private Attendance _attendance;
@@ -71,10 +71,10 @@ public class AttendanceManager : SingletonBehaviour<AttendanceManager>
 
     private AttendanceRewardTable LoadRewardTable()
     {
-        // 로그인할 때 Supabase에서 받은 표가 있으면 그것을 쓴다(받을 때 이미 검사했다).
-        if (SupabaseGameTables.AttendanceRewards != null)
+        // 로그인할 때 서버에서 받은 표가 있으면 그것을 쓴다(받을 때 이미 검사했다).
+        if (ServerGameTables.AttendanceRewards != null)
         {
-            return SupabaseGameTables.AttendanceRewards;
+            return ServerGameTables.AttendanceRewards;
         }
 
         // CSV가 연결되지 않았으면 표를 만들 수 없다.
